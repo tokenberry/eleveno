@@ -785,17 +785,6 @@ button,input,select,textarea{font-family:inherit}
 .crosssell p{font-size:16px;line-height:1.6;font-weight:600;color:var(--on-navy);margin-top:12px;max-width:560px}
 .crosssell__contact{font-family:var(--mono);font-size:12px;color:var(--on-navy-mute);margin-top:16px}
 
-/* ---------- menus ---------- */
-.menu-grid{columns:2;column-gap:52px}
-/* Two columns suit the food list. The drinks list is one short section now, and
-   in a two-column flow it stacked in the left half with the right half empty —
-   so a lone section drops to one column and centres on its own measure. */
-.menu-grid:has(.menu-sec:only-child){columns:1;max-width:620px;margin:0 auto}
-/* 620px is a measure for a text list. Picture cards are two across inside it,
-   so they need the room back. Both :has() conditions, because :has() takes the
-   specificity of its argument — :has(.menu-sec:only-child) counts for two
-   classes and outranks a bare :has(.menu-cards). */
-.menu-grid:has(.menu-sec:only-child):has(.menu-cards){max-width:960px}
 /* ---------- the event estimator ---------- */
 .est{background:var(--navy-deep);color:var(--cream);padding:40px 0 80px;min-height:70vh}
 .est__shell{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
@@ -1187,49 +1176,157 @@ textarea.einput{resize:vertical;min-height:110px}
 .legal mark.todo{background:#FFE9A8;color:#7A5200;font-weight:800;padding:1px 6px;
   border-radius:4px;border:1px dashed #C79A16}
 
-.menu-sec{break-inside:avoid;margin-bottom:38px}
-/* a section is never split across the column break — a reader must not meet
-   dishes at the top of a column with no heading above them. The cost is an
-   uneven column bottom, which is how printed menus set anyway. */
-.menu-sec h2{break-after:avoid}
-.menu-group{break-after:avoid}
-.menu-item{break-inside:avoid}
-.menu-sec h2{font-family:var(--display);font-size:30px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);
-  padding-bottom:8px;border-bottom:3px solid var(--navy)}
-.menu-sec__lead{font-family:var(--heavy);font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);margin-top:12px}
-.menu-sec__foot{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--blue);margin-top:14px}
-.menu-group{font-family:var(--display);font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);
-  background:var(--gold);border-radius:999px;padding:4px 14px;display:inline-block;margin-top:18px}
-.menu-list{list-style:none;margin-top:14px}
-.menu-item + .menu-item{margin-top:14px}
-/* One signature plate per menu gets a tinted card so it reads first. */
-.menu-item--featured{background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:12px 14px 13px;margin-top:18px}
-.menu-item--featured + .menu-item{margin-top:18px}
-.menu-item__flag{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
-  color:#8A6314;margin-bottom:6px}
-.menu-item__top{display:flex;align-items:baseline;gap:8px}
-.menu-item__name{font-weight:800;font-size:15px;letter-spacing:.3px;text-transform:uppercase;color:var(--navy)}
-.menu-item__dots{flex:1 1 auto;min-width:18px;border-bottom:2px dotted #0e235055;transform:translateY(-4px)}
-.menu-item__price{font-family:var(--display);font-size:19px;color:var(--blue);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.menu-item__desc{font-size:14px;line-height:1.5;font-weight:500;color:var(--ink-soft);margin-top:2px;max-width:52ch}
-.menu-item__note{font-size:12.5px;line-height:1.5;font-style:italic;color:var(--ink-mute);margin-top:4px;max-width:52ch}
-.menu-names{list-style:none;margin-top:14px;columns:2;column-gap:26px}
-.menu-names li{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.3px;color:var(--navy);
-  break-inside:avoid;margin-bottom:8px}
+/* ---------- menus ---------- */
+/* The food and bar menus are set like the printed Paddle Down menu: white
+   sheets with the logo tab in the corner, headings in a wide display face,
+   item names in Outfit, script accents in Yellowtail, gold-outlined and
+   gold-filled panels, striped rules and a gold strip along the foot. The menu
+   pages load Outfit and Unbounded themselves (the page's `fonts` meta), and
+   the print's own navy and gold live here rather than in :root, so the rest of
+   the site keeps its palette. Unbounded stands in for the print's heading face,
+   which is not a web font. */
+.mband{padding:60px 0 64px}
+.msheet{
+  --m-navy:#1F2957;--m-gold:#F2B630;--m-pale:#FCE7B4;--m-mute:#4B5277;--m-rule:#DDE1EC;
+  --m-head:'Unbounded','Archivo Black',sans-serif;--m-body:'Outfit','Archivo',system-ui,sans-serif;
+  position:relative;max-width:1060px;margin:0 auto;padding:56px 56px 0;background:#fff;color:var(--m-navy);
+  font-family:var(--m-body);border-radius:6px;box-shadow:0 22px 54px rgba(14,35,80,.16);overflow:hidden}
+.msheet + .msheet{margin-top:44px}
+.msheet__tab{position:absolute;top:0;right:0;width:min(330px,36%);padding:24px 28px 20px;background:var(--m-navy);
+  border-bottom-left-radius:36px;text-align:center}
+.msheet__tab img{display:block;width:190px;max-width:100%;height:auto;margin:0 auto}
+.msheet__tab p{margin-top:8px;font-weight:800;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--m-gold)}
+/* The tab sits over the top of the right-hand column, so that column starts
+   below it — as on the printed sheet. A titled sheet clears it with its head. */
+.msheet--untitled > .msheet__tab + .msheet__cols > .msheet__col:last-child{padding-top:150px}
+.msheet__head{min-height:150px;padding-right:40%;margin-bottom:22px}
+.msheet__title{font-family:var(--script);font-size:84px;line-height:1;color:var(--m-navy)}
+.msheet__eyebrow{margin-top:14px;font-family:var(--m-head);font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.msheet__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 52px}
 
-.diet{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
-  border-radius:999px;font-family:var(--body);font-size:10px;font-weight:800;letter-spacing:.5px;
-  vertical-align:middle;position:relative;top:-1px}
-.diet--veg{background:#5F9B3A;color:#fff}
-.diet--vegan{background:var(--surface);color:#2F5B1E;border:1px solid #5F9B3A}
-.diet--gf{background:#C08552;color:#fff}
-.diet--gfa{background:var(--surface);color:#8A5A28;border:1px solid #C08552}
-.diet--ht{background:#fff;color:#5F9B3A;border:1.5px solid #5F9B3A}
-.menu-raw{color:var(--gold);font-weight:900}
+.msec{position:relative;margin-bottom:30px}
+.msec__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.msec__h{font-family:var(--m-head);font-weight:800;font-size:30px;line-height:1.1;letter-spacing:.17em;text-transform:uppercase}
+.msec__h--script{font-family:var(--script);font-weight:400;font-size:62px;line-height:1;letter-spacing:0;text-transform:none}
+.msec__sub{font-weight:600;font-size:14px;color:var(--m-mute)}
+.msec__tag,.msheet__tag{display:inline-block;padding:4px 10px;border-radius:5px;background:var(--m-navy);color:var(--m-gold);
+  font-family:var(--m-head);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;align-self:center}
+.msec__aside{margin-left:auto;font-weight:800;font-size:16px}
+.msec__cols{display:flex;margin-left:auto}
+.msec__cols span,.mi__prices span{width:72px;text-align:right}
+.msec__cols span{font-family:var(--m-head);font-weight:700;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.msec__lead{margin-top:14px;font-weight:700;font-size:14.5px;line-height:1.45}
+.msec__foot{margin-top:14px;font-weight:500;font-size:14px;line-height:1.5}
+.msec__foot b{font-weight:800;text-transform:uppercase}
+.msec__ball{position:absolute;top:-26px;left:-26px;width:64px;height:64px}
+.msec--box,.msec--gold{border-radius:22px;padding:36px 30px 30px;margin-top:22px}
+.msec--box{border:3px solid var(--m-gold)}
+.msec--gold{background:var(--m-gold)}
+.msec--gold .mi__desc,.msec--gold .mi__detail{color:var(--m-navy)}
+.msec--gold .mdiet{background:#fff}
+.msec--gold .mlist--compact .mi{border-bottom-color:rgba(31,41,87,.22)}
 
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:8px}
-.legend__item{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
-  letter-spacing:1px;text-transform:uppercase;color:var(--ink-mute)}
+.mlist{list-style:none;margin-top:16px}
+.mi + .mi{margin-top:17px}
+.mi__top{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.mi__name{font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.mi__detail{font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;color:var(--m-mute)}
+.mi__price,.mi__prices{flex:none;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.mi__prices{display:flex}
+.mi__desc{margin-top:3px;max-width:46ch;font-weight:500;font-size:15px;line-height:1.45;color:var(--m-mute)}
+.mdiet{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:4px;background:var(--m-pale);
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:2px}
+.mbadge{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:5px;background:var(--m-navy);color:var(--m-gold);
+  font-family:var(--m-head);font-weight:700;font-size:9.5px;letter-spacing:.14em;vertical-align:2px}
+.mlist--compact{margin-top:8px}
+.mlist--compact .mi + .mi{margin-top:0}
+.mlist--compact .mi{padding:7px 0;border-bottom:1px solid var(--m-rule)}
+.mlist--compact .mi__name{font-size:15.5px}
+.mgroup{margin-top:20px;font-family:var(--m-head);font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.msec__head + .mgroup{margin-top:14px}
+
+.mrule{border:0;margin:4px 0 34px}
+.mrule--stripe{height:12px;background:repeating-linear-gradient(-55deg,var(--m-gold) 0 5px,transparent 5px 12px)}
+.mrule--dash{height:0;border-top:2.5px dashed var(--m-gold)}
+
+/* A handwritten title beside a short list: the Wing Bar, The Bar. */
+.mfeat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 28px;align-items:center;margin-bottom:30px}
+.mfeat__h{font-family:var(--script);font-weight:400;font-size:68px;line-height:.92}
+.mfeat__body .mlist{margin-top:0}
+.mfeat .mi + .mi{margin-top:12px}
+.mfeat__foot{margin-top:14px;font-weight:800;font-size:14.5px;line-height:1.5}
+.mfeat__link{display:inline-block;margin-top:12px;padding:6px 0;border-bottom:2px solid var(--m-gold);
+  font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--m-navy)}
+
+/* The draft list: number, beer, style, tasting note. */
+.mdraft{list-style:none;margin-top:14px}
+.mdraft__row{display:grid;grid-template-columns:30px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.7fr);gap:4px 14px;
+  align-items:baseline;padding:8px 0;border-bottom:1px solid var(--m-rule)}
+.mdraft__n,.mdraft__name{font-weight:800;font-size:15.5px}
+.mdraft__name{letter-spacing:.04em;text-transform:uppercase}
+.mdraft__meta,.mdraft__desc{font-weight:500;font-size:14.5px;line-height:1.4;color:var(--m-mute)}
+
+/* Name-and-price rows: the sides, and the cooler's four columns. */
+.mrows{list-style:none}
+.mrows li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;
+  border-bottom:1px solid #C5CADB;font-weight:800;font-size:15px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.mgrid .mgroup{margin-top:16px;margin-bottom:4px}
+.mpairs .mrows{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px;margin-top:16px}
+.mpairs .mrows li{border-bottom:2px dashed #A9AFC6;text-transform:uppercase;letter-spacing:.03em;font-size:14px}
+.mpairs .mi__price,.mgrid .mi__price{font-size:16px}
+
+.msheet__foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:34px -24px 34px;padding:20px 34px;
+  background:var(--m-gold);border-radius:4px}
+.msheet__script{flex:1 1 auto;font-family:var(--script);font-size:40px;line-height:1.1}
+.msheet__lines{text-align:right;font-weight:800;font-size:13.5px;line-height:1.6}
+.msheet__lines b{font-weight:800}
+.msheet__price{font-weight:800;font-size:30px}
+
+.phero--menu{padding:60px 0}
+.phero--menu .shell{text-align:left}
+.phero__split{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;align-items:center}
+.phero--menu .phero__lead{margin-left:0}
+.phero--menu .menu-switch{justify-content:flex-start}
+.phero__cover{display:block;width:100%;height:auto;border-radius:12px;transform:rotate(4deg);
+  box-shadow:0 26px 54px rgba(0,0,0,.45)}
+
+@media (max-width:860px){
+  .phero__split{grid-template-columns:minmax(0,1fr) 170px;gap:28px}
+  .mband{padding:32px 0 48px}
+  .msheet{padding:0 22px;border-radius:4px}
+  .msheet + .msheet{margin-top:28px}
+  .msheet__tab{position:static;width:auto;margin:0 -22px 34px;padding:20px 22px 16px;border-radius:0 0 28px 28px}
+  .msheet__tab img{width:160px}
+  .msheet__cols{grid-template-columns:minmax(0,1fr)}
+  .msheet--untitled > .msheet__tab + .msheet__cols > .msheet__col:last-child{padding-top:0}
+  .msheet__head{min-height:0;padding-right:0}
+  .msheet__title{font-size:64px}
+  .msec--box,.msec--gold{padding:34px 20px 24px}
+  .msec__ball{top:-20px;left:-14px;width:52px;height:52px}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mdraft__row{grid-template-columns:26px minmax(0,1fr)}
+  .mdraft__meta,.mdraft__desc{grid-column:2}
+  .msheet__foot{margin:26px 0 22px;padding:18px 20px}
+  .msheet__lines{text-align:left}
+}
+@media (max-width:640px){
+  .phero__split{grid-template-columns:minmax(0,1fr)}
+  .phero__cover{display:none}
+}
+@media (max-width:520px){
+  .msec__h{font-size:22px;letter-spacing:.13em}
+  .msec__h--script{font-size:54px;letter-spacing:0}
+  .mi__name{font-size:15.5px}
+  .mi__desc{font-size:14.5px}
+  .mfeat{grid-template-columns:minmax(0,1fr);gap:10px}
+  .mfeat__h{font-size:56px}
+  .mgrid,.mpairs .mrows{grid-template-columns:minmax(0,1fr)}
+  .msec__cols span,.mi__prices span{width:62px}
+  .msec__cols span{letter-spacing:.12em}
+  .msheet__script{font-size:34px}
+}
+
 .menu-notes{max-width:760px;margin:22px auto 0;text-align:center}
 .menu-notes p{font-size:13px;line-height:1.7;color:var(--ink-mute)}
 .menu-notes p + p{margin-top:8px}
@@ -1370,7 +1467,6 @@ textarea.einput{resize:vertical;min-height:110px}
 }
 @media (max-width:860px){
   :root{--pad:22px}
-  .menu-grid{columns:1}
   .pkgs{grid-template-columns:1fr}
   .pkgshots{grid-template-columns:1fr 1fr}
   .upgrade__shots{grid-template-columns:1fr}
@@ -1396,7 +1492,7 @@ textarea.einput{resize:vertical;min-height:110px}
   .coach__cta,.progs .prog__cta{padding:11px 0}
   .menu-switch a{padding:14px 26px}
   /* 11px captions are hard going on a phone */
-  .mcard__label,.price__m,.plan__list small,.footer__bar,.legend__item,.menu-item__note,
+  .mcard__label,.price__m,.plan__list small,.footer__bar,
   .smenu__when,.esum__fine{font-size:12px}
   /* .hero is a flex row; making the stats static turned them into a second
      flex item beside the copy, which pushed them off-screen. Stack instead. */
@@ -1465,10 +1561,8 @@ textarea.einput{resize:vertical;min-height:110px}
      watermark's ball head lands on the email address. Sliding it out leaves a
      sliver that reads as an artifact, so drop it like .playing__mark. */
   .playing__mark,.events__mark{display:none}
-  .menu-names{columns:1}
   .form__grid{grid-template-columns:1fr}
   .pkgshots{grid-template-columns:1fr}
-  .menu-sec h2{font-size:26px}
   /* min-width parked the third column — the discounted price, and the whole
      point of the table — off-screen behind a scroll nobody sees. Tighten the
      cells instead so all three columns fit a phone. */
@@ -1693,22 +1787,6 @@ textarea.einput{resize:vertical;min-height:110px}
 @media (max-width:700px){
   .pstrip{grid-template-columns:1fr}
   .pstrip__img{aspect-ratio:16/10}
-}
-
-/* --- picture menu (drinks) --- */
-/* Two across on a desktop, one on a phone. The photo is square so six drinks
-   shot at different crops still line up. */
-.menu-cards{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:18px}
-.menu-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
-.menu-card__img{width:150px;height:150px;object-fit:cover;border-radius:12px;
-  background:var(--navy-deep)}
-.menu-card__name{font-family:var(--heavy);font-size:17px;letter-spacing:.3px;color:var(--navy)}
-.menu-card__desc{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin-top:6px}
-.menu-card__price{font-family:var(--display);font-size:18px;color:var(--blue);margin-top:8px}
-@media (max-width:700px){
-  .menu-cards{grid-template-columns:1fr;gap:18px}
-  .menu-card{grid-template-columns:104px minmax(0,1fr);gap:16px}
-  .menu-card__img{width:104px;height:104px}
 }
 
 /* ---------- promotional modal ---------- */

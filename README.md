@@ -90,15 +90,20 @@ Two things this depends on, both configured in Netlify rather than in code:
 ## The menus
 
 `src/data/menu-food.json` and `src/data/menu-drinks.json` hold the two menus,
-transcribed from the PDFs. A section carries either priced `items`, `groups` of
-priced items (Bourbon, Rye, Scotch), or a plain list of `names` (draft beer,
-sodas). Items may carry `diet` codes — `veg`, `vegan`, `gf`, `ht` — and `raw`
-for the shellfish/raw disclaimer; the build renders the badges and the legend
-from the same table, so the two cannot disagree.
+transcribed from the Paddle Down menu PDF and laid out the way it prints:
+white sheets with the logo tab in the corner, gold-outlined and gold-filled
+panels, striped rules and a gold strip along the foot. A menu is a list of
+`sheets` (the printed pages); a sheet is a list of `rows`; a row is one
+full-width block or `{ "cols": [[...], [...]] }` for the two printed columns,
+which stack on a phone. Each file's `_comment` lists every option a section
+and an item take (box/gold panels, script headings, the draft table, wine
+glass/bottle columns, the cooler grid and so on).
 
-Sections are never split across the column break: a reader must not meet dishes
-at the top of a column with no heading above them. That leaves the column
-bottoms uneven, which is how printed menus set anyway.
+Items carry `diet` codes (`veg`, `gf`, `gfa`); the build renders the badges and
+the footer's diet key from the same table, so the two cannot disagree. The
+cover art (`assets/menu-cover.jpg`) and the corner ball
+(`assets/menu-ball.svg`) come from the same PDF. The menu pages load Outfit and
+Unbounded through their `fonts` meta, so no other page downloads them.
 
 ## The membership season
 

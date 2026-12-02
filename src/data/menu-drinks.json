@@ -1,47 +1,148 @@
 {
-  "_comment": "The drinks list, from the Featured Cocktails card. Six built-to-order cocktails; wine and draft are handled at the bar rather than listed, so this file never goes stale against a rotating tap. Each drink carries an illustrated tile rather than a photograph — the real drinks were never shot, and drawn glassware is honest about that where a stock photo of somebody else's cocktail would not be. Swapping in real photography is one field per drink. No prices on the card we were given — the renderer omits the dotted leader when an item has none, so adding them later is one field per drink.",
-  "title": "Featured Cocktails",
-  "intro": "Shaken courtside, served all day. Six built to order with fresh juice — and any of them can be poured zero-proof.",
-  "sections": [
+  "_comment": "The bar list, transcribed from the bar page of the Paddle Down Menu PDF (ELEVENO, final). Laid out like menu-food.json: `sheets` of `rows`, a row being one full-width block or `{ \"cols\": [[...], [...]] }`. Drinks-only extras: a section may carry `subtitle` (small text beside the heading), `aside` (right-aligned, e.g. pour sizes), `tag` (a pill beside the heading), `layout: \"table\"` (numbered draft list with a style column in `meta`), `layout: \"grid\"` (its `groups` set side by side, like the cooler), `layout: \"compact\"` (one line per item) and `columns` (price column headings, with each item's `prices` in the same order). An item's `detail` sits on the same line as its name, lighter. `footnoteLabel` bolds the start of a footnote. The sheet's `title` and `eyebrow` head the page; its `footer` is the gold strip, which may carry a `tag`, a `script` line, `lines` and a `price`.",
+  "title": "The Bar",
+  "intro": "Seven Mighty Squirrel drafts, a short wine list, zero-proof cocktails, something warm for winter and a cooler that never makes you wait.",
+  "sheets": [
     {
-      "name": "Featured Cocktails",
-      "items": [
+      "title": "The Bar",
+      "eyebrow": "Fall & Winter 2026 · Patriot Place",
+      "rows": [
         {
-          "name": "Blue Crush",
-          "desc": "Reyka Vodka, Blue Curaçao, citrus, soda water",
-          "photo": "cocktails/blue-crush.svg"
+          "name": "On Draft",
+          "style": "box",
+          "subtitle": "Seven from Mighty Squirrel, Waltham, MA",
+          "aside": "16 oz $12 · 20 oz $14",
+          "layout": "table",
+          "items": [
+            { "name": "Cloud Candy Light", "meta": "Light hazy IPA · 4.0%", "desc": "The flagship's flavor at 95 calories" },
+            { "name": "Lemon Sour", "meta": "Berliner weisse-style sour", "desc": "Tart and light, a grown-up lemonade" },
+            { "name": "Roma!", "meta": "Italian pilsner · 5.0%", "desc": "Crisp, floral, dry. Made for the bar pie" },
+            { "name": "Magic Rain", "meta": "New England IPA · 5.8%", "desc": "Passion fruit, apricot, peach" },
+            { "name": "Cloud Candy", "meta": "New England IPA · 6.5%", "desc": "Mango, papaya, star fruit. It's in our fish batter too" },
+            { "name": "Blood Orange Cloud Candy", "meta": "Fruited hazy IPA", "desc": "Blood orange zest, stone fruit, red berry" },
+            { "name": "Double Cloud Candy", "meta": "Double hazy IPA · 7.8%", "desc": "Cloud Candy's big brother. Respect it" }
+          ],
+          "footnoteLabel": "Flight of four",
+          "footnote": "5 oz pours, your pick, $14 · Poured lightest to strongest"
         },
         {
-          "name": "Cucumber Fizz",
-          "desc": "Hendrick's Gin, cucumber, lime, soda water",
-          "photo": "cocktails/cucumber-fizz.svg"
+          "cols": [
+            [
+              {
+                "name": "Wine",
+                "columns": ["Glass", "Bottle"],
+                "groups": [
+                  {
+                    "name": "Sparkling",
+                    "items": [
+                      { "name": "La Marca Prosecco", "detail": "Italy", "prices": ["11", "40"] },
+                      { "name": "Stoller Rosé Bubbles", "detail": "Oregon", "prices": ["13", "48"] }
+                    ]
+                  },
+                  {
+                    "name": "White & Rosé",
+                    "items": [
+                      { "name": "Bottega Pinot Grigio", "detail": "Italy", "prices": ["11", "40"] },
+                      { "name": "Whitehaven Sauv Blanc", "detail": "NZ", "prices": ["11", "40"] },
+                      { "name": "Chalk Hill Chardonnay", "detail": "California", "prices": ["13", "46"] },
+                      { "name": "Houchart Rosé", "detail": "Provence", "prices": ["11", "40"] },
+                      { "name": "Sancerre", "detail": "Loire, by the bottle", "prices": ["—", "68"] }
+                    ]
+                  },
+                  {
+                    "name": "Red",
+                    "items": [
+                      { "name": "Querceto Chianti", "detail": "Tuscany", "prices": ["12", "44"] },
+                      { "name": "Portillo Malbec", "detail": "Mendoza", "prices": ["11", "40"] },
+                      { "name": "Stoller Pinot Noir", "detail": "Oregon", "prices": ["13", "48"] },
+                      { "name": "Franciscan Cabernet", "detail": "California", "prices": ["14", "50"] }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "name": "Zero Proof",
+                "subtitle": "all the game, none of the proof",
+                "items": [
+                  { "name": "Side Out", "price": "11", "desc": "Ritual whiskey alternative, apple cider, ginger beer" },
+                  { "name": "Kitchen Line", "price": "11", "desc": "Ritual agave alternative, lime, agave, raspberry-lime sparkle, Aleppo salt rim" },
+                  { "name": "Dink", "price": "10", "desc": "Ritual gin alternative, passion fruit, lemon, soda" }
+                ],
+                "footnote": "Soda, lemonade, iced tea, Gatorade, Acqua Panna, sparkling water 4 · Celsius 6 · Coffee, espresso, tea 4"
+              },
+              {
+                "name": "Something Warm",
+                "style": "gold",
+                "tag": "From Nov 1",
+                "layout": "compact",
+                "items": [
+                  { "name": "Irish Coffee", "detail": "Tullamore D.E.W., cream", "price": "13" },
+                  { "name": "Hot Buttered Rum", "detail": "Sailor Jerry", "price": "13" },
+                  { "name": "Mulled Red", "detail": "spiced and warm", "price": "12" },
+                  { "name": "Hot Mulled Cider or Cocoa", "price": "6" }
+                ]
+              }
+            ]
+          ]
         },
+        { "rule": "stripe" },
         {
-          "name": "Milagroso Margarita",
-          "desc": "Milagro Silver Tequila, passion fruit, lime, agave",
-          "photo": "cocktails/milagroso-margarita.svg"
-        },
-        {
-          "name": "Agave Limonada",
-          "desc": "Milagro Reposado Tequila, fresh agave lemonade",
-          "photo": "cocktails/agave-limonada.svg"
-        },
-        {
-          "name": "Spiced 'n' Stormy",
-          "desc": "Sailor Jerry Spiced Rum, lime, ginger beer",
-          "photo": "cocktails/spiced-n-stormy.svg"
-        },
-        {
-          "name": "Whisky Beach",
-          "desc": "Monkey Shoulder Whisky, pineapple, lemon, soda",
-          "photo": "cocktails/whisky-beach.svg"
+          "name": "From the Cooler",
+          "subtitle": "cold, no waiting",
+          "layout": "grid",
+          "groups": [
+            {
+              "name": "Cans & Bottles",
+              "items": [
+                { "name": "Narragansett", "price": "6" },
+                { "name": "Bud Light", "price": "7" },
+                { "name": "Michelob Ultra", "price": "7" },
+                { "name": "Stella Artois", "price": "8" },
+                { "name": "Blue Moon", "price": "8" },
+                { "name": "Guinness", "price": "8" }
+              ]
+            },
+            {
+              "name": "Island & Local",
+              "items": [
+                { "name": "Kona Big Wave", "price": "8" },
+                { "name": "Cisco Whale's Tale", "price": "8" },
+                { "name": "Cisco Grey Lady", "price": "8" },
+                { "name": "Cisco Shark Tracker", "price": "8" }
+              ]
+            },
+            {
+              "name": "Non-Alcoholic",
+              "items": [
+                { "name": "Michelob Ultra Zero", "price": "6" },
+                { "name": "Guinness 0", "price": "7" },
+                { "name": "Fresh Squeezed Zero", "price": "8" }
+              ]
+            },
+            {
+              "name": "Seltzers & Canned",
+              "items": [
+                { "name": "Lucky One", "price": "8" },
+                { "name": "High Noon", "price": "9" },
+                { "name": "Surfside Tea + Lemonade", "price": "9" },
+                { "name": "Fabrizia", "price": "9" },
+                { "name": "Nantucket Craft Cocktails", "price": "10" }
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "footer": {
+        "tag": "Rotating",
+        "script": "Seasonal Sangria",
+        "lines": ["Rotates with the season.", "Ask your server about this season's pour."],
+        "price": "12"
+      }
     }
   ],
   "notes": [
-    "Every cocktail is built to order with fresh juice. Ask your server about a zero-proof version of any drink on this list.",
-    "House wine and draft beer are available on request at the bar.",
     "Please drink responsibly."
   ]
 }
