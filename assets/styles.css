@@ -251,6 +251,11 @@ button,input,select,textarea{font-family:inherit}
   text-transform:uppercase;color:var(--on-navy-mute)}
 .countdown__now{max-width:280px;font-family:var(--display);font-size:22px;line-height:1.15;
   text-transform:uppercase;color:var(--cream)}
+.countdown__flash{margin:-18px -20px 14px;padding:9px 14px;border-radius:13px 13px 0 0;
+  background:var(--gold);color:var(--navy-deep);font-family:var(--display);font-size:20px;
+  letter-spacing:.8px;text-transform:uppercase}
+.countdown__raffle{max-width:290px;margin:14px auto 0;font-size:14px;line-height:1.45;font-weight:700;color:var(--cream)}
+@media (max-width:960px){.countdown__raffle{max-width:none}}
 .countdown__cta{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:13px;
   font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none}
 .countdown__cta:hover,.countdown__cta:focus-visible{text-decoration:underline}
@@ -651,6 +656,11 @@ button,input,select,textarea{font-family:inherit}
 .mcard__label{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--on-navy-mute)}
 .mcard__k{font-family:var(--display);font-size:40px;line-height:1;color:var(--gold);margin-top:10px}
 .mcard h3{font-family:var(--display);font-size:24px;text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+/* The card leading the row when something is launching: gold on navy, reversed. */
+.mcard--feature{background:var(--gold);color:var(--navy-deep)}
+.mcard--feature .mcard__label{color:var(--navy)}
+.mcard--feature .mcard__k{color:var(--navy-deep)}
+.mcard--feature .mcard__desc{color:var(--navy-deep)}
 .mcard__desc{font-size:14px;line-height:1.6;font-weight:500;color:var(--on-navy);margin-top:12px}
 .memb__cta{text-align:center;margin-top:34px}
 

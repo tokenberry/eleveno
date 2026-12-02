@@ -676,12 +676,12 @@ function renderHeroCountdown() {
                  ['m', 'Min', Math.floor(left % 3600 / 60)], ['s', 'Sec', left % 60]];
   const units = parts.map(([k, label, n]) =>
     `          <span class="countdown__unit"><span class="countdown__n" data-cd="${k}">${String(n).padStart(2, '0')}</span><span class="countdown__l">${label}</span></span>`).join('\n');
-  return `      <aside class="countdown"${endsAttr(c)} aria-labelledby="countdown-h">
+  return `      <aside class="countdown"${endsAttr(c)} aria-labelledby="countdown-h">${c.flash ? `\n        <p class="countdown__flash">${c.flash}</p>` : ''}
         <p class="countdown__eyebrow" id="countdown-h">${c.eyebrow}</p>
         <p class="countdown__when">${c.when}</p>
         <div class="countdown__tiles" data-countdown="${c.at}" data-live-text="${c.liveText || ''}" role="timer" aria-label="Time until the ${c.eyebrow}">
 ${units}
-        </div>${c.ctaUrl ? `\n        <a class="countdown__cta" href="${c.ctaUrl}">${c.ctaLabel || 'RSVP'} &rarr;</a>` : ''}
+        </div>${c.raffle ? `\n        <p class="countdown__raffle">${c.raffle}</p>` : ''}${c.ctaUrl ? `\n        <a class="countdown__cta" href="${c.ctaUrl}">${c.ctaLabel || 'RSVP'} &rarr;</a>` : ''}
       </aside>
 `;
 }

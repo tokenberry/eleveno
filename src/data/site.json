@@ -33,7 +33,7 @@
       {
         "heading": "1 Year Anniversary Party",
         "ends": "2026-12-04",
-        "body": "Friday December 4th, 7–10pm, on the event court. Our holiday party and a toast to our first year at ELEVENO — come celebrate with us.",
+        "body": "Friday December 4th, 7–10pm, on the event court. Our holiday party, a toast to our first year at ELEVENO, and the night our winter membership drops. New winter members and party guests are entered to win Bills tickets — the raffle is drawn at 8pm.",
         "ctaLabel": "RSVP on the app",
         "ctaUrl": "https://eleveno.podplay.app/community/events/01a1c6c6-0ad2-7aa9-aabf-cac685124aad?v=ab7499af",
         "image": "promo-anniversary-party.jpg",
@@ -60,11 +60,13 @@
     ]
   },
   "heroCountdown": {
-    "_comment": "Live countdown in the top right of the home page hero. `at` is the start, an ISO date-time with its UTC offset; `ends` is the last day it shows (YYYY-MM-DD). Delete the block to take it down.",
+    "_comment": "Live countdown in the top right of the home page hero. `at` is the start, an ISO date-time with its UTC offset; `ends` is the last day it shows (YYYY-MM-DD). `flash` (a banner along the top) and `raffle` (a line under the clock) are optional. Delete the block to take it down.",
+    "flash": "Membership drops Friday!",
     "eyebrow": "1 Year Anniversary Party",
     "when": "Fri Dec 4 · 7–10 PM",
     "at": "2026-12-04T19:00:00-05:00",
     "ends": "2026-12-04",
+    "raffle": "Win Bills tickets! Raffle for new winter members &amp; party guests, drawn at 8 PM.",
     "ctaLabel": "RSVP",
     "ctaUrl": "https://eleveno.podplay.app/community/events/01a1c6c6-0ad2-7aa9-aabf-cac685124aad?v=ab7499af",
     "liveText": "We&#39;re celebrating right now &mdash; come on in!"
