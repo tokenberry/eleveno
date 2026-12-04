@@ -475,6 +475,11 @@ button,input,select,textarea{font-family:inherit}
 .price--dark .price__t{color:var(--cream)}
 .price__m{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-top:8px}
 .price--dark .price__m{color:var(--on-navy-mute)}
+.pricing__notice{max-width:760px;margin:22px auto 0;padding:14px 20px;border:2px solid var(--gold);border-radius:12px;
+  background:#fff;text-align:center;font-size:15px;line-height:1.55;font-weight:600;color:var(--navy)}
+.pricing__notice b{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:4px;background:var(--gold);
+  font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;vertical-align:1px}
+.pricing__notice a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pricing__cta{text-align:center;margin-top:26px}
 
 /* ---------- private events ---------- */
