@@ -819,9 +819,28 @@ function renderPlanPerks(plan) {
   return plan.perkGroups.map(g => `            <section class="perkgrp">
               <h4>${g.name}</h4>
               <ul>
-${g.items.map(i => `                <li><span>${i.t}</span>${i.d ? `<small>${i.d}</small>` : ''}</li>`).join('\n')}
+${g.items.map(i => `                <li><span>${i.new ? '<b class="perk-new">New</b> ' : ''}${i.t}</span>${i.d ? `<small>${i.d}</small>` : ''}</li>`).join('\n')}
               </ul>
             </section>`).join('\n');
+}
+
+/* The membership FAQ, set like the pickleball page's. */
+function renderMembershipFaqs() {
+  return (memberships.faqs || []).map(f => `          <div class="faq">
+            <h3 class="faq__q">${f.q}</h3>
+            ${paragraphs(f.a)}
+          </div>`).join('\n');
+}
+
+/* The plan's Get Membership button. Until the season's signup link exists in
+   the booking system, `subscribeUrl` stays empty and the button calls the
+   front desk instead, rather than pointing at a checkout for another offer. */
+function renderPlanCta(plan) {
+  return plan.subscribeUrl
+    ? `<a class="plan__cta" href="${plan.subscribeUrl}">Get Membership</a>
+          <p class="plan__alt">Or join at the front desk, ${site.addressLine1}, or call <a href="tel:${site.phoneHref}">${site.phone}</a>.</p>`
+    : `<a class="plan__cta" href="tel:${site.phoneHref}">Call ${site.phone} to join</a>
+          <p class="plan__alt">Or join at the front desk, ${site.addressLine1}.</p>`;
 }
 
 function renderCredits() {
@@ -1326,7 +1345,9 @@ for (const f of pageFiles) {
     promoSection: renderPromo(),
     heroCountdown: renderHeroCountdown(),
     popup: popupHtml,
-    fallPerks: renderPlanPerks(memberships.plans.fall),
+    planPerks: renderPlanPerks(memberships.plans.winter),
+    planCta: renderPlanCta(memberships.plans.winter),
+    membershipFaqs: renderMembershipFaqs(),
     scriptTag: ['nav'].concat(meta.script ? [meta.script] : [])
       // the popup's script ships only on the pages that actually get a popup
       .concat(popupHtml ? ['popup'] : [])

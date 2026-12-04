@@ -721,6 +721,18 @@ button,input,select,textarea{font-family:inherit}
 .perkgrp li small{display:block;font-size:12.5px;line-height:1.5;color:var(--on-navy-mute);margin-top:2px}
 .plan__swag{display:flex;align-items:center;gap:10px;margin-top:22px;font-weight:800;font-size:15px}
 .plan__swag::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid var(--gold);flex:0 0 auto}
+/* Three perk groups: the long pickleball list down the left, the two short ones stacked on the right. */
+.plan__perks:has(> .perkgrp:nth-child(3)){grid-template-rows:auto 1fr}
+.plan__perks .perkgrp:first-child:nth-last-child(3){grid-row:span 2}
+.plan__fine{font-size:13.5px;line-height:1.5;color:var(--on-navy-mute);margin-top:8px}
+.perk-new{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:4px;background:var(--gold);color:var(--navy);
+  font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:1px;text-transform:uppercase;vertical-align:1px}
+.plan__note{margin-top:22px;padding:14px 18px;border:1px solid #ffffff2e;border-radius:12px;font-size:14px;line-height:1.55;color:var(--on-navy)}
+.plan__note b{display:inline-block;margin-right:10px;padding:2px 9px;border-radius:4px;background:var(--gold);color:var(--navy);
+  font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.plan__note + .plan__note{margin-top:10px}
+.plan__alt{margin-top:14px;font-size:14px;color:var(--on-navy)}
+.plan__alt a{color:var(--gold);font-weight:700}
 .plan__box{margin-top:16px;background:#0000002e;border-radius:12px;padding:16px 18px}
 .plan__box strong{display:block;font-size:15px}
 .plan__box span{font-size:14px;color:var(--on-navy)}
@@ -1475,7 +1487,8 @@ textarea.einput{resize:vertical;min-height:110px}
   .plans{grid-template-columns:1fr}
   .progb{grid-template-columns:1fr}
   .plan__list{grid-template-columns:1fr}
-  .plan__perks{grid-template-columns:1fr;gap:30px}
+  .plan__perks,.plan__perks:has(> .perkgrp:nth-child(3)){grid-template-columns:1fr;grid-template-rows:none;gap:30px}
+  .plan__perks .perkgrp:first-child:nth-last-child(3){grid-row:auto}
   .paths{grid-template-columns:1fr}
   .path{min-height:320px}
   .phero__mark{width:150px;top:-14px;right:-36px;opacity:.20}

@@ -1,10 +1,10 @@
 <!--meta {
   "slug": "membership-bundles",
   "script": "season",
-  "title": "Memberships &amp; Bundles — ELEVENO Pickleball",
-  "description": "ELEVENO Fall 2026 membership \u2014 $300 for September to November, or $100 a month. Twelve pickleball and food perks, virtual credit bundles and the beginner program bundle.",
-  "ogTitle": "ELEVENO Memberships &amp; Bundles — Fall 2026",
-  "ogDescription": "Fall membership $300 for three months or $100 a month, open-play credits up to buy 20 get 9 free, and the beginner program bundle."
+  "title": "Winter Membership &amp; Bundles — ELEVENO Pickleball",
+  "description": "ELEVENO Winter Membership, January 1 to March 31: $300 total or $125 a month for 3 months. $100 in virtual credits, $10 open play, 15% off food, a guest pass a month and a free tournament entry.",
+  "ogTitle": "ELEVENO Winter Membership — January 1 to March 31",
+  "ogDescription": "Stay warm. Play more. Belong here. $300 total or $125 a month for 3 months, with $100 in virtual credits, $10 open play and 15% off food."
 }
 -->
 <main>
@@ -13,9 +13,10 @@
   <section class="phero">
     <img class="phero__mark" src="assets/mark-v-only.png" alt="" aria-hidden="true" width="700" height="680">
     <div class="shell">
-      <p class="eyebrow eyebrow--gold">ELEVENO FALL 2026</p>
-      <h1>Memberships &amp; <br><span>Bundles</span></h1>
-      <p class="phero__lead">Three ways to bring your cost per visit down — the fall membership, prepaid open-play credits, or a program bundle that puts you on court with a coach.</p>
+      <p class="eyebrow eyebrow--gold">JANUARY 1 &ndash; MARCH 31</p>
+      <h1>Winter <br><span>Membership</span></h1>
+      <p class="phero__lead">Stay warm. Play more. Belong here. One winter of cheaper open play, court discounts, a guest pass every month and 15% off food.</p>
+      <p class="phero__actions"><a class="btn btn--gold" href="#plans-h">See the membership</a><a class="btn btn--ghost" href="#faq-h">Questions?</a></p>
     </div>
   </section>
 
@@ -23,27 +24,30 @@
   <section class="band band--soft" aria-labelledby="plans-h">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">{{memberships.season.label}} &bull; 3 MONTH COMMITMENT</p>
-        <h2 id="plans-h">Fall Membership</h2>
+        <p class="eyebrow">{{memberships.season.label}} &bull; LIMITED-TIME OFFER</p>
+        <h2 id="plans-h">Winter Membership</h2>
       </div>
 
       <div class="plans">
         <article class="plan plan--feature">
           <p class="plan__season">{{memberships.season.label}}</p>
-          <h3>{{memberships.plans.fall.name}}</h3>
-          <p class="plan__tagline">{{memberships.plans.fall.tagline}}</p>
-          <p class="plan__price">{{memberships.plans.fall.total}}<span class="plan__unit">total</span></p>
-          <p class="plan__total">or {{memberships.plans.fall.monthly}} per month &mdash; three months, {{memberships.season.label}}</p>
+          <h3>{{memberships.plans.winter.name}}</h3>
+          <p class="plan__tagline">{{memberships.plans.winter.tagline}}</p>
+          <p class="plan__price">{{memberships.plans.winter.total}}<span class="plan__unit">total</span></p>
+          <p class="plan__total">or {{memberships.plans.winter.monthly}} per month for 3 months</p>
+          <p class="plan__fine">Runs January 1 &ndash; March 31. Joining later? Prorated rates are available at the front desk.</p>
           <div class="plan__perks">
-{{fallPerks}}
+{{planPerks}}
           </div>
+          <p class="plan__note"><b>Please note</b> The membership cannot be purchased with virtual credits. Open play is subject to availability.</p>
+          <p class="plan__note plan__note--gift"><b>Members from the last 2 seasons</b> As a thank you, the rest of December is free.</p>
           <div class="plan__box" data-season-start="{{memberships.season.start}}" data-season-end="{{memberships.season.end}}"
-               data-total="{{memberships.plans.fall.totalAmount}}" data-currency="{{memberships.pricing.currency}}" data-prorate="{{memberships.pricing.prorateAttr}}"
+               data-total="{{memberships.plans.winter.totalAmount}}" data-currency="{{memberships.pricing.currency}}" data-prorate="{{memberships.pricing.prorateAttr}}"
                data-min-days="{{memberships.pricing.minDays}}" data-next-label="{{memberships.nextSeason.label}}" data-next-opens="{{memberships.nextSeason.opensOn}}">
-            <strong>{{memberships.plans.fall.name}}</strong>
-            <span data-season-line>{{memberships.plans.fall.total}} &middot; {{memberships.season.label}}</span>
+            <strong>{{memberships.plans.winter.name}}</strong>
+            <span data-season-line>{{memberships.plans.winter.total}} &middot; {{memberships.season.label}}</span>
           </div>
-          <a class="plan__cta" href="{{memberships.plans.fall.subscribeUrl}}">Get Membership</a>
+          {{planCta}}
         </article>
       </div>
     </div>
@@ -92,7 +96,20 @@
         </article>
       </div>
 
-      <p class="finecopy">Memberships run September through November and require a 3 month commitment. Open play marked * is subject to court availability; advance booking does not permit back-to-back sessions. Prices exclude state sales tax and service fees.</p>
+      <p class="finecopy">The winter membership runs January 1 through March 31; the monthly option is $125 a month for 3 months. Open play is subject to court availability; advance booking does not permit back-to-back sessions. Prices exclude state sales tax and service fees.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="band band--white" aria-labelledby="faq-h">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">WINTER MEMBERSHIP</p>
+        <h2 id="faq-h">Questions &amp; Answers</h2>
+      </div>
+      <div class="faqs">
+{{membershipFaqs}}
+      </div>
     </div>
   </section>
 

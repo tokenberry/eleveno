@@ -1,9 +1,9 @@
 {
   "_comment": "Everything about the membership section that changes between seasons. This is the file the admin UI writes to.",
   "season": {
-    "start": "2026-09-01",
-    "end": "2026-11-30",
-    "label": "September – November"
+    "start": "2027-01-01",
+    "end": "2027-03-31",
+    "label": "January – March"
   },
   "nextSeason": {
     "_comment": "Shown once the current season closes. Leave label empty to fall back to a plain 'season closed' message.",
@@ -11,73 +11,75 @@
     "opensOn": ""
   },
   "pricing": {
-    "_comment": "prorate: when true, joining mid-season costs only the days that remain, rounded to whole currency units. Off for the fall season — the price is a flat $300 whenever you join, so the card shows the season price rather than a day count. minDays: below this many days left, the season closes rather than selling a stub membership.",
+    "_comment": "prorate: when true, joining mid-season costs only the days that remain, rounded to whole currency units. Off for the winter season: the card shows the flat $300, and anyone joining later gets a prorated rate from the front desk. minDays: below this many days left, the season closes rather than selling a stub membership.",
     "currency": "$",
     "prorate": false,
     "minDays": 30
   },
   "plans": {
-    "fall": {
-      "name": "Fall Membership",
-      "tagline": "Play more. Eat well. Belong here.",
-      "monthlyAmount": 100,
+    "winter": {
+      "name": "Winter Membership",
+      "tagline": "Stay warm. Play more. Belong here.",
+      "monthlyAmount": 125,
       "totalAmount": 300,
       "perkGroups": [
         {
           "name": "Pickleball Perks",
           "items": [
             {
-              "t": "$110 Virtual Credits",
-              "d": "To use on any pickleball programs."
+              "t": "$100 Virtual Credits",
+              "d": "To use on any pickleball program."
             },
             {
-              "t": "$5 Indoor Open Play"
+              "t": "$10 Open Play",
+              "d": "Subject to availability."
             },
             {
-              "t": "$10 off Hourly Court Rental Pricing"
+              "t": "$10 off Court Rental"
             },
             {
-              "t": "10% Discount on League Fees"
+              "t": "10% off League Fees",
+              "d": "The winter league season starts the first week of January."
             },
             {
-              "t": "$5 off Social Programs, Round Robins, Clinics & Classes"
-            },
-            {
-              "t": "Free Rallie Ball Machine Rentals"
+              "t": "$5 off Social Programs & Round Robins"
             },
             {
               "t": "7 Day Advanced Booking",
               "d": "For court rentals."
+            },
+            {
+              "t": "1 Guest Pass a Month",
+              "d": "Bring a friend to play.",
+              "new": true
+            },
+            {
+              "t": "1 Free Tournament Entry",
+              "new": true
             }
           ]
         },
         {
-          "name": "Food & Beverage Perks",
+          "name": "Food Perk",
           "items": [
             {
-              "t": "Access to the members-only menu",
-              "d": "Monday through Thursday, 12–6pm."
-            },
+              "t": "15% off food, every visit",
+              "d": "Food only, snacks included. Drinks are not part of the discount."
+            }
+          ]
+        },
+        {
+          "name": "Go Annual",
+          "items": [
             {
-              "t": "Monthly member Brunch",
-              "d": "Last Sunday of the month."
-            },
-            {
-              "t": "Most Frequent Member Giveaway",
-              "d": "Each month the most frequent visitor gets a Holiday Dinner for 6."
-            },
-            {
-              "t": "Members-only free food and beverage activations",
-              "d": "Every Friday."
-            },
-            {
-              "t": "Complimentary Social Saturday Soiree",
-              "d": "Second Saturday of each month, 3–6pm, with a happy hour of lite bites, beer and wine."
+              "t": "Upgrade anytime",
+              "d": "Your winter payment counts toward the annual membership, coming in January."
             }
           ]
         }
       ],
-      "subscribeUrl": "https://eleveno.podplay.app/account/memberships/eleveno-fall-membership?"
+      "subscribeUrl": "",
+      "_comment": "subscribeUrl: the PodPlay checkout for this plan. Empty for now: PodPlay's winter-membership page lists a $450 plan that does not match this offer, so the button calls the front desk instead. Paste the correct link here and the button becomes Get Membership."
     }
   },
   "credits": {
@@ -108,5 +110,75 @@
         "now": 300
       }
     ]
-  }
+  },
+  "faqs": [
+    {
+      "q": "When does it start and end?",
+      "a": "January 1 through March 31."
+    },
+    {
+      "q": "How much is it?",
+      "a": "$300 paid up front, or $125 a month for 3 months. Paying up front saves $75."
+    },
+    {
+      "q": "I want to join in February. Do I still pay full price?",
+      "a": "No. Prorated rates are available if you join later. Ask at the front desk or call us for the exact amount."
+    },
+    {
+      "q": "Can I use my virtual credits to buy the membership?",
+      "a": "No. The membership cannot be purchased with virtual credits."
+    },
+    {
+      "q": "What can I use the $100 in credits on?",
+      "a": "Any pickleball program."
+    },
+    {
+      "q": "Does $10 open play mean I'm guaranteed a spot?",
+      "a": "No. Open play is subject to availability."
+    },
+    {
+      "q": "When do winter leagues start?",
+      "a": "The first week of January. Members get 10% off league fees."
+    },
+    {
+      "q": "How is it better than the bundle packages?",
+      "a": "Members get $10 indoor open play and a 7-day advanced booking window for courts."
+    },
+    {
+      "q": "How far ahead can members book courts?",
+      "a": "7 days ahead for court rentals, and members get $10 off the rental."
+    },
+    {
+      "q": "Can I bring a friend?",
+      "a": "Yes. Members get 1 guest pass a month."
+    },
+    {
+      "q": "What's the tournament perk?",
+      "a": "Members get 1 free tournament entry."
+    },
+    {
+      "q": "Does the food discount include drinks?",
+      "a": "No. The perk is 15% off food, and only food. Snacks count as food."
+    },
+    {
+      "q": "What if I want a full year instead?",
+      "a": "We're building a year membership, out in January. You can upgrade anytime, and your winter payment counts toward it."
+    },
+    {
+      "q": "I've been a member before. Is there anything for me?",
+      "a": "Yes. As a thank you, all existing members from the last 2 seasons get the rest of December free."
+    },
+    {
+      "q": "Is there a cap on how many memberships will be sold?",
+      "a": "Yes. This is a limited-time membership offer."
+    },
+    {
+      "q": "Will there be any price changes?",
+      "a": "Yes. Court rental fees will be adjusted on January 1."
+    },
+    {
+      "q": "How do I sign up?",
+      "a": "At the front desk, 340 Patriot Place, or by calling 774-215-9137."
+    }
+  ]
 }
