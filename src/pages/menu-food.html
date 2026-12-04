@@ -1,31 +1,31 @@
 <!--meta {
   "slug": "menu-food",
   "title": "Food Menu — ELEVENO Pickleball",
-  "description": "{{menus.food.intro}}"
+  "description": "{{menus.food.intro}}",
+  "fonts": "family=Outfit:wght@500;600;700;800&amp;family=Unbounded:wght@700;800"
 }
 -->
 <main>
 
-  <section class="phero">
-    <img class="phero__mark" src="assets/mark-v-only.png" alt="" aria-hidden="true" width="700" height="680">
-    <div class="shell">
-      <p class="eyebrow eyebrow--gold">EAT &amp; DRINK AT ELEVENO</p>
-      <h1>{{menus.food.title}}</h1>
-      <p class="phero__lead">{{menus.food.intro}}</p>
+  <section class="phero phero--menu">
+    <div class="shell phero__split">
+      <div class="phero__text">
+        <p class="eyebrow eyebrow--gold">PADDLE DOWN · BAR &amp; GRILL</p>
+        <h1>{{menus.food.title}}</h1>
+        <p class="phero__lead">{{menus.food.intro}}</p>
 {{foodNotice}}
-      <nav class="menu-switch" aria-label="Menus">
-        <a href="menu-food.html" aria-current="page">Food</a>
-        <a href="menu-drinks.html">Drinks</a>
-      </nav>
+        <nav class="menu-switch" aria-label="Menus">
+          <a href="menu-food.html" aria-current="page">Food</a>
+          <a href="menu-drinks.html">The Bar</a>
+        </nav>
+      </div>
+      <img class="phero__cover" src="assets/menu-cover.jpg" alt="" width="720" height="932" fetchpriority="high">
     </div>
   </section>
 
-  <section class="band band--soft" aria-label="Food Menu">
+  <section class="band band--soft mband" aria-label="Food Menu">
     <div class="shell">
-      <div class="menu-grid">
 {{foodMenu}}
-      </div>
-      <div class="legend">{{foodLegend}}</div>
       <div class="menu-notes">
 {{foodNotes}}
       </div>
