@@ -479,94 +479,151 @@ assertNoEntities('private-events', events);
 Object.assign(events, escapeDeep(events));
 
 const DIET = {
-  veg:   ['V',  'Vegetarian'],
-  vegan: ['VE', 'Vegan'],
-  gf:    ['GF', 'Gluten free'],
-  gfa:   ['GFA','Gluten free available'],
-  ht:    ['\u2713', 'Healthy Truth — plant based'],
+  veg:   ['V',  'vegetarian'],
+  vegan: ['VE', 'vegan'],
+  gf:    ['GF', 'gluten-free'],
+  gfa:   ['GFA','gluten-free available'],
+  ht:    ['✓', 'Healthy Truth — plant based'],
 };
 
-/* A menu is a list of sections; a section holds priced items, sub-groups of
-   priced items, or a plain list of names (draft beer, sodas). */
+/* The menus are laid out the way the printed Paddle Down menu is: a menu is a
+   list of `sheets` (the printed pages), a sheet is a list of `rows`, and a row
+   is either one full-width block or `{ cols: [[...], [...]] }` for the two
+   printed columns, which stack on a phone. A block is a section, a `rule`
+   (the gold stripe or dash between sections) or a `feature` (a handwritten
+   title beside a short list — the Wing Bar, The Bar). The data files'
+   _comment fields list every option a section and an item take. */
+
+/* Every item on a menu, wherever it sits, for the legend and the checks. */
+function menuItems(menu) {
+  const blocks = menu.sheets.flatMap(s => s.rows.flatMap(r => r.cols ? r.cols.flat() : [r]));
+  return blocks.flatMap(b => [...(b.items || []), ...(b.groups || []).flatMap(g => g.items || [])]);
+}
+
 function renderMenu(menu) {
   const badges = d => (d || []).map(code => {
     const b = DIET[code];
     if (!b) throw new Error(`unknown diet code: ${code}`);
-    return ` <span class="diet diet--${code}" title="${b[1]}" aria-label="${b[1]}">${b[0]}</span>`;
+    return ` <span class="mdiet" title="${b[1]}" aria-label="${b[1]}">${b[0]}</span>`;
   }).join('');
+  const price = p => p ? `<span class="mi__price">${p}</span>` : '';
 
-  const item = i => {
-    const raw = i.raw ? ' <span class="menu-raw" title="Shellfish / raw — see disclaimer" aria-label="Shellfish or raw, see disclaimer">&#10033;</span>' : '';
-    const cls = i.featured ? ' menu-item--featured' : '';
-    const flag = i.featured ? '\n            <p class="menu-item__flag">Signature</p>' : '';
-    const price = i.price ? `<span class="menu-item__price">${i.price}</span>` : '';
-    const dots = i.price ? '<span class="menu-item__dots" aria-hidden="true"></span>' : '';
-    const desc = i.desc ? `\n            <p class="menu-item__desc">${i.desc}</p>` : '';
-    const note = i.note ? `\n            <p class="menu-item__note">${i.note}</p>` : '';
-    return `          <li class="menu-item${cls}">${flag}
-            <p class="menu-item__top"><span class="menu-item__name">${i.name}${badges(i.diet)}${raw}</span>${dots}${price}</p>${desc}${note}
+  /* The ball in its gold corner brackets, pinned to the corner of the boxed
+     and gold sections as on the printed menu. Decorative, so no alt text. */
+  const ball = '<img class="msec__ball" src="assets/menu-ball.svg" alt="" width="64" height="64">';
+
+  const item = (i, sec) => {
+    const detail = i.detail ? ` <span class="mi__detail">${i.detail}</span>` : '';
+    const pill = i.badge ? ` <span class="mbadge">${i.badge}</span>` : '';
+    const right = sec.columns
+      ? `<span class="mi__prices">${i.prices.map(p => `<span>${p}</span>`).join('')}</span>`
+      : price(i.price);
+    const desc = i.desc ? `\n            <p class="mi__desc">${i.desc}</p>` : '';
+    return `          <li class="mi">
+            <p class="mi__top"><span class="mi__name">${i.name}${detail}${badges(i.diet)}${pill}</span>${right}</p>${desc}
           </li>`;
   };
+  const list = (items, sec, cls) =>
+    `        <ul class="mlist${cls ? ' mlist--' + cls : ''}">\n${items.map(i => item(i, sec)).join('\n')}\n        </ul>`;
 
-  /* A drink with a photo gets a card; the text list is unchanged for everything
-     else. Switching on the data rather than a flag means the cocktails page
-     turns into a picture menu the moment the photos land, and the food menu —
-     which has none — never changes shape. */
-  const card = i => {
-    /* A section only needs one photo to become a picture menu, so a card may
-       well arrive without one. Dropping the <img> keeps that item in the grid
-       instead of asking imageSize for the dimensions of undefined. */
-    const size = i.photo ? imageSize(i.photo) : null;
-    const img = size
-      ? `<img class="menu-card__img" src="assets/${i.photo}" alt="" width="${size.w}" height="${size.h}" loading="lazy" decoding="async">`
-      : '';
-    return `          <li class="menu-card">
-            ${img}
-            <div class="menu-card__body">
-              <p class="menu-card__name">${i.name}${badges(i.diet)}</p>
-              ${i.desc ? `<p class="menu-card__desc">${i.desc}</p>` : ''}
-              ${i.price ? `<p class="menu-card__price">${i.price}</p>` : ''}
-            </div>
-          </li>`;
-  };
+  /* The draft list: number, beer, style, tasting note, in four columns. */
+  const draft = items => `        <ol class="mdraft">\n${items.map((i, n) => `          <li class="mdraft__row">
+            <span class="mdraft__n" aria-hidden="true">${n + 1}</span>
+            <span class="mdraft__name">${i.name}</span>
+            <span class="mdraft__meta">${i.meta || ''}</span>
+            <span class="mdraft__desc">${i.desc || ''}</span>
+          </li>`).join('\n')}\n        </ol>`;
 
-  const body = sec => {
+  const rows = items => `<ul class="mrows">${items.map(i =>
+    `<li><span>${i.name}</span>${price(i.price)}</li>`).join('')}</ul>`;
+
+  const section = sec => {
+    const style = sec.style ? ` msec--${sec.style}` : '';
+    const head = [
+      `<h2 class="msec__h${sec.script ? ' msec__h--script' : ''}">${sec.name}</h2>`,
+      sec.subtitle ? `<span class="msec__sub">${sec.subtitle}</span>` : '',
+      sec.tag ? `<span class="msec__tag">${sec.tag}</span>` : '',
+      sec.aside ? `<span class="msec__aside">${sec.aside}</span>` : '',
+      sec.columns ? `<span class="msec__cols" aria-hidden="true">${sec.columns.map(c => `<span>${c}</span>`).join('')}</span>` : '',
+    ].join('');
     const out = [];
-    if (sec.lead) out.push(`        <p class="menu-sec__lead">${sec.lead}</p>`);
-    if (sec.items && sec.items.some(i => i.photo)) {
-      out.push(`        <ul class="menu-cards">\n${sec.items.map(card).join('\n')}\n        </ul>`);
-    } else if (sec.items) out.push(`        <ul class="menu-list">\n${sec.items.map(item).join('\n')}\n        </ul>`);
-    for (const g of sec.groups || []) {
-      out.push(`        <p class="menu-group">${g.name}</p>`);
-      out.push(`        <ul class="menu-list">\n${g.items.map(item).join('\n')}\n        </ul>`);
+    if (sec.style === 'box' || sec.style === 'gold') out.push(`        ${ball}`);
+    out.push(`        <div class="msec__head">${head}</div>`);
+    if (sec.lead) out.push(`        <p class="msec__lead">${sec.lead}</p>`);
+    if (sec.layout === 'table') out.push(draft(sec.items));
+    else if (sec.layout === 'grid') {
+      out.push(`        <div class="mgrid">\n${sec.groups.map(g =>
+        `          <div><p class="mgroup">${g.name}</p>${rows(g.items)}</div>`).join('\n')}\n        </div>`);
+    } else if (sec.layout === 'pairs') out.push(`        <div class="mpairs">${rows(sec.items)}</div>`);
+    else {
+      /* Price columns (glass, bottle) read across a ruled line, as compact does. */
+      const cls = sec.layout || (sec.columns ? 'compact' : '');
+      if (sec.items) out.push(list(sec.items, sec, cls));
+      for (const g of sec.groups || []) {
+        out.push(`        <p class="mgroup">${g.name}</p>`);
+        out.push(list(g.items, sec, cls));
+      }
     }
-    if (sec.names) out.push(`        <ul class="menu-names">\n${sec.names.map(n => `          <li>${n}</li>`).join('\n')}\n        </ul>`);
-    if (sec.footnote) out.push(`        <p class="menu-sec__foot">${sec.footnote}</p>`);
-    return out.join('\n');
+    if (sec.footnote) {
+      const label = sec.footnoteLabel ? `<b>${sec.footnoteLabel}</b> ` : '';
+      out.push(`        <p class="msec__foot">${label}${sec.footnote}</p>`);
+    }
+    return `      <section class="msec${style}">\n${out.join('\n')}\n      </section>`;
   };
 
-  return menu.sections.map(sec =>
-`      <section class="menu-sec">
-        <h2>${sec.name}</h2>
-${body(sec)}
-      </section>`).join('\n\n');
+  const feature = f => {
+    const foot = f.footnote ? `\n          <p class="mfeat__foot">${f.footnote}</p>` : '';
+    const link = f.link ? `\n          <a class="mfeat__link" href="${f.link}">See the bar list</a>` : '';
+    return `      <section class="mfeat">
+        <h2 class="mfeat__h">${f.feature}</h2>
+        <div class="mfeat__body">
+${list(f.items, f)}${foot}${link}
+        </div>
+      </section>`;
+  };
+
+  const block = b => {
+    if (b.rule) {
+      if (!['stripe', 'dash'].includes(b.rule)) throw new Error(`unknown menu rule: ${b.rule}`);
+      return `      <hr class="mrule mrule--${b.rule}">`;
+    }
+    return b.feature ? feature(b) : section(b);
+  };
+
+  const footer = f => {
+    if (!f) return '';
+    const lines = [];
+    if (f.legend) lines.push(`<p>${renderLegend(menu)}</p>`);
+    for (const l of f.lines || []) lines.push(`<p>${l}</p>`);
+    return `    <footer class="msheet__foot">
+      ${f.tag ? `<span class="msheet__tag">${f.tag}</span>` : ''}<p class="msheet__script">${f.script}</p>
+      <div class="msheet__lines">${lines.join('')}</div>${f.price ? `\n      <span class="msheet__price">${f.price}</span>` : ''}
+    </footer>`;
+  };
+
+  return menu.sheets.map(sheet => {
+    const head = sheet.title
+      ? `    <div class="msheet__head"><p class="msheet__title">${sheet.title}</p>${sheet.eyebrow ? `<p class="msheet__eyebrow">${sheet.eyebrow}</p>` : ''}</div>\n`
+      : '';
+    const body = sheet.rows.map(r => r.cols
+      ? `    <div class="msheet__cols">\n${r.cols.map(c => `     <div class="msheet__col">\n${c.map(block).join('\n')}\n     </div>`).join('\n')}\n    </div>`
+      : block(r)).join('\n');
+    return `  <article class="msheet${sheet.title ? '' : ' msheet--untitled'}">
+    <div class="msheet__tab"><img src="assets/logo-white.png" alt="ELEVENO Pickleball" width="900" height="345" loading="lazy"><p>Paddle Down · Bar &amp; Grill</p></div>
+${head}${body}
+${footer(sheet.footer)}
+  </article>`;
+  }).join('\n\n');
 }
 
-/* The legend lists only what the menu actually uses, in DIET declaration
-   order, so editing the menu never leaves a stale key behind. */
+/* The diet key, set as the printed footer has it ("V vegetarian · GF
+   gluten-free"). It lists only the codes the menu actually uses, in DIET
+   declaration order, so editing the menu never leaves a stale key behind. */
 function renderLegend(menu) {
-  const items = [];
-  for (const sec of menu.sections) {
-    items.push(...(sec.items || []), ...(sec.groups || []).flatMap(g => g.items || []));
-  }
-  const used = new Set(items.flatMap(i => i.diet || []));
+  const used = new Set(menuItems(menu).flatMap(i => i.diet || []));
   for (const c of used) if (!DIET[c]) throw new Error(`unknown diet code: ${c}`);
-  const out = Object.keys(DIET).filter(c => used.has(c))
-    .map(c => `<span class="legend__item"><span class="diet diet--${c}" aria-hidden="true">${DIET[c][0]}</span> ${DIET[c][1]}</span>`);
-  if (items.some(i => i.raw)) {
-    out.push('<span class="legend__item"><span class="menu-raw" aria-hidden="true">&#10033;</span> Shellfish / raw</span>');
-  }
-  return out.join('');
+  return Object.keys(DIET).filter(c => used.has(c))
+    .map(c => `<b>${DIET[c][0]}</b> ${DIET[c][1]}`).join(' · ');
 }
 
 /* --- pickleball page fragments --- */
@@ -762,7 +819,7 @@ function renderPlanPerks(plan) {
   return plan.perkGroups.map(g => `            <section class="perkgrp">
               <h4>${g.name}</h4>
               <ul>
-${g.items.map(i => `                <li><span>${i.t}</span>${i.d ? `<small>${i.d}</small>` : ''}</li>`).join('\n')}
+${g.items.map(i => `                <li><span>${i.new ? '<b class="perk-new">New</b> ' : ''}${i.t}</span>${i.d ? `<small>${i.d}</small>` : ''}</li>`).join('\n')}
               </ul>
             </section>`).join('\n');
 }
@@ -781,6 +838,25 @@ function creditBundle(b) {
   }
   if (save <= 0) throw new Error(`credit bundle "buy ${b.buy} get ${b.free}" saves nothing`);
   return { plays, save };
+}
+
+/* The membership FAQ, set like the pickleball page's. */
+function renderMembershipFaqs() {
+  return (memberships.faqs || []).map(f => `          <div class="faq">
+            <h3 class="faq__q">${f.q}</h3>
+            ${paragraphs(f.a)}
+          </div>`).join('\n');
+}
+
+/* The plan's Get Membership button. Until the season's signup link exists in
+   the booking system, `subscribeUrl` stays empty and the button calls the
+   front desk instead, rather than pointing at a checkout for another offer. */
+function renderPlanCta(plan) {
+  return plan.subscribeUrl
+    ? `<a class="plan__cta" href="${plan.subscribeUrl}">Get Membership</a>
+          <p class="plan__alt">Or join at the front desk, ${site.addressLine1}, or call <a href="tel:${site.phoneHref}">${site.phone}</a>.</p>`
+    : `<a class="plan__cta" href="tel:${site.phoneHref}">Call ${site.phone} to join</a>
+          <p class="plan__alt">Or join at the front desk, ${site.addressLine1}.</p>`;
 }
 
 function renderCredits() {
@@ -1245,7 +1321,6 @@ for (const f of pageFiles) {
       ? `      <p class="phero__notice">${menus.food.notice}</p>` : '',
     foodMenu: renderMenu(menus.food),
     drinksMenu: renderMenu(menus.drinks),
-    foodLegend: renderLegend(menus.food),
     foodNotes: menus.food.notes.map(n => `        <p>${n}</p>`).join('\n'),
     drinksNotes: menus.drinks.notes.map(n => `        <p>${n}</p>`).join('\n'),
     eventRows: renderEvents(),
@@ -1281,11 +1356,17 @@ for (const f of pageFiles) {
     promoSection: renderPromo(),
     heroCountdown: renderHeroCountdown(),
     popup: popupHtml,
-    fallPerks: renderPlanPerks(memberships.plans.fall),
+    planPerks: renderPlanPerks(memberships.plans.winter),
+    planCta: renderPlanCta(memberships.plans.winter),
+    membershipFaqs: renderMembershipFaqs(),
     scriptTag: ['nav'].concat(meta.script ? [meta.script] : [])
       // the popup's script ships only on the pages that actually get a popup
       .concat(popupHtml ? ['popup'] : [])
       .map(name => `<script src="assets/${name}.js?v=${assetHash(name + '.js')}" defer></script>`).join('\n'),
+    /* A page may ask for Google Fonts beyond the site's own — the menus set in
+       the printed menu's faces — so the other pages don't download them. */
+    pageFonts: meta.fonts
+      ? `<link href="https://fonts.googleapis.com/css2?${meta.fonts}&amp;display=swap" rel="stylesheet">` : '',
     stylesheetHref: `assets/styles.css?v=${assetHash('styles.css')}`,
     primaryNav: renderPrimaryNav(meta.slug),
     navCta: renderNavCta(meta.slug),
@@ -1512,9 +1593,17 @@ if (emailFiles.length) {
       mapLinkUrl: visit.mapLinkUrl,
       calendarUrl: abs(calendar.viewAllUrl || 'calendar.html'),
       kitchenIntro: menus.food.intro,
-      membershipName: memberships.plans.fall.name,
-      membershipTotal: memberships.plans.fall.total,
-      membershipUrl: memberships.plans.fall.subscribeUrl,
+      membershipName: memberships.plans.winter.name,
+      membershipTotal: memberships.plans.winter.total,
+      /* The membership button follows the data exactly as the plan card on the
+         site does: with no `subscribeUrl` in memberships.json there is no
+         checkout to send anyone to, so the button calls the front desk instead
+         of shipping an empty href. Paste the link in and it becomes "Get
+         membership" again, in the email and on the page together. */
+      membershipUrl: memberships.plans.winter.subscribeUrl || `tel:${site.phoneHref}`,
+      membershipCtaLabel: memberships.plans.winter.subscribeUrl
+        ? 'Get membership'
+        : `Call ${site.phone} to join`,
       seasonLabel: memberships.season.label,
       /* What the membership costs someone joining today is a pricing rule, not
          a sentence: main switched `prorate` off to sell the season flat, and a

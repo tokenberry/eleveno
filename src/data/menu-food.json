@@ -1,160 +1,160 @@
 {
-  "_comment": "The Paddle Down food menu, transcribed from the October 2026 menu PDF. Prices are plain numbers as the printed menu has them, no currency mark. This menu carries no dietary markers, so `diet` is absent throughout and the legend renders empty on its own — renderLegend only emits codes actually used. Optional `notice` renders a banner in the hero; delete the field once there is nothing to announce and the banner disappears.",
+  "_comment": "The Paddle Down food menu, transcribed from the Paddle Down Menu PDF (ELEVENO, final). It is laid out the way the printed menu is: `sheets` are the printed pages, each a list of `rows`; a row is either one full-width block or `{ \"cols\": [[...], [...]] }` for the two printed columns. A block is a section (`name`, optional `style` of \"box\" for the gold outline or \"gold\" for the gold panel, `script: true` for a handwritten heading, `lead`, `items`, `footnote`, `layout: \"pairs\"` for the two-up sides list), a `rule` (\"stripe\" or \"dash\"), or a `feature` (a script title beside a short list, like the Wing Bar). Items take `name`, `price`, `desc`, `diet` codes (veg, gf, gfa) and `badge` for a highlight pill. Each sheet's `footer` is the gold strip; `legend: true` prints the diet key built from the codes the menu actually uses. Prices are plain numbers, as printed.",
   "title": "Paddle Down",
-  "intro": "Chef-driven plates, loaded baskets and everything in between — served courtside or at the bar.",
-  "sections": [
+  "intro": "Snacks, shareables, flatbreads, wings and plates from the Paddle Down Bar & Grill, served courtside or at the bar.",
+  "sheets": [
     {
-      "name": "Apps",
-      "items": [
+      "rows": [
         {
-          "name": "Nachos",
-          "price": "15",
-          "desc": "Cheddar jack, pico, jalapeños, sour cream"
-        },
-        {
-          "name": "Quesadillas",
-          "price": "13",
-          "desc": "Grilled chicken, peppers, onions, salsa"
-        },
-        {
-          "name": "Wings",
-          "price": "18",
-          "desc": "Buffalo, BBQ or lemon pepper dry rub, blue cheese"
-        },
-        {
-          "name": "Hand-Made Chicken Tenders",
-          "price": "13",
-          "desc": "Hand breaded, honey mustard or BBQ"
+          "cols": [
+            [
+              {
+                "name": "Snacks",
+                "items": [
+                  { "name": "Warm Stadium Nuts", "diet": ["veg", "gf"], "price": "6", "desc": "rosemary, smoked sea salt, chili crunch" },
+                  { "name": "Citrus-Herb Olives", "diet": ["veg", "gf"], "price": "6", "desc": "orange peel, garlic confit, thyme oil" },
+                  { "name": "Crispy Pickle Chips", "diet": ["veg"], "price": "9", "desc": "dill dust, spicy ranch" },
+                  { "name": "Giant Pretzel", "diet": ["veg"], "price": "9", "desc": "warm, salted, beer cheese + mustard" }
+                ]
+              },
+              { "rule": "stripe" },
+              {
+                "name": "Shareables",
+                "style": "box",
+                "items": [
+                  { "name": "Mix Tower Platter", "badge": "Signature", "price": "32", "desc": "wings, tenders, mozzarella, quesadilla bites, pickle chips, five house sauces — served on the paddle. Serves 4 to 6." },
+                  { "name": "The Tower Nachos", "diet": ["veg"], "price": "19", "desc": "queso, pico, jalapeño, crema, scallions. add chicken +6, short rib +9" },
+                  { "name": "Crispy Court Tenders", "price": "16", "desc": "honey mustard, buffalo, BBQ" },
+                  { "name": "Loaded Fries", "price": "15", "desc": "house fries, queso, bacon, jalapeño, scallions" },
+                  { "name": "Fire-Roasted Quesadilla", "price": "17", "desc": "Oaxaca cheese, charred peppers, chipotle crema. add chicken +6" },
+                  { "name": "Mozzarella Sticks", "diet": ["veg"], "price": "13", "desc": "crispy, marinara, parmesan" },
+                  { "name": "The Paddle Board", "price": "28", "desc": "cured meats, cheeses, pickles, jam, toasted bread" },
+                  { "name": "Buff Chix Bake", "price": "17", "desc": "shredded chicken, cheddar, scallions, baked. made to share" }
+                ]
+              }
+            ],
+            [
+              {
+                "name": "Flatbreads",
+                "items": [
+                  { "name": "Margherita Modern", "diet": ["veg"], "price": "17", "desc": "blistered tomatoes, basil oil, mozzarella" },
+                  { "name": "BBQ Chicken Crunch", "price": "19", "desc": "BBQ sauce, chicken, red onion, scallions" },
+                  { "name": "Meatlovers Feast", "price": "21", "desc": "pepperoni, sausage, bacon" },
+                  { "name": "Garden Veggie", "diet": ["veg"], "price": "17", "desc": "roasted vegetables, balsamic glaze" }
+                ]
+              },
+              { "rule": "dash" },
+              {
+                "feature": "Wing Bar",
+                "items": [
+                  { "name": "Paddle Down Wings", "price": "9" },
+                  { "name": "Mix & Match Wing Trio", "price": "22", "desc": "pick any three flavors" }
+                ],
+                "footnote": "buffalo · maple-BBQ · lemon-pepper · gochujang · garlic-parm"
+              },
+              { "rule": "dash" },
+              {
+                "name": "Shakes & Smoothies",
+                "style": "gold",
+                "items": [
+                  { "name": "Green Machine", "diet": ["veg"], "price": "10", "desc": "spinach, banana, pineapple" },
+                  { "name": "Health Nut", "diet": ["veg"], "price": "10", "desc": "peanut butter, banana, oats" },
+                  { "name": "Berry Lover", "diet": ["veg"], "price": "10", "desc": "mixed berries, yogurt" },
+                  { "name": "Beauty Mask", "diet": ["veg"], "price": "10", "desc": "collagen, strawberry, mango" }
+                ]
+              }
+            ]
+          ]
         }
-      ]
+      ],
+      "footer": {
+        "script": "Courts. Community. Cocktails.",
+        "legend": true,
+        "lines": ["Court menu for guests 12 & under · ask your server"]
+      }
     },
     {
-      "name": "Soup & Salad",
-      "items": [
+      "rows": [
         {
-          "name": "Onion Soup",
-          "price": "9",
-          "desc": "Crock baked, crouton, melted Swiss"
-        },
-        {
-          "name": "Fall Salad",
-          "price": "14",
-          "desc": "Greens, pear, apple, candied pecans, blue cheese crumbles. Add chicken +5"
-        },
-        {
-          "name": "Chef Salad",
-          "price": "14",
-          "desc": "Ham, turkey, egg, cheddar, Swiss, tomato"
+          "cols": [
+            [
+              {
+                "name": "Salads & Bowls",
+                "style": "box",
+                "lead": "Soup & sandwich station · add chicken +6 · salmon +9",
+                "items": [
+                  { "name": "Caesar Supreme", "diet": ["veg"], "price": "15", "desc": "shaved parmesan, garlic croutons" },
+                  { "name": "Power Cobb", "diet": ["gf"], "price": "19", "desc": "chicken, bacon, egg, avocado, blue cheese" },
+                  { "name": "Glow Bowl", "diet": ["veg"], "price": "17", "desc": "quinoa, roasted vegetables, tahini — or build your own" }
+                ]
+              },
+              {
+                "name": "Handhelds",
+                "script": true,
+                "lead": "Served with house fries · sub sweet potato +2 · salad +3 · mac +4",
+                "items": [
+                  { "name": "Cali Smash Burger", "diet": ["gfa"], "price": "19", "desc": "avocado, chipotle mayo, lettuce, tomato" },
+                  { "name": "Fried Chicken Sandwich", "price": "18", "desc": "crispy buttermilk chicken, pickles, lettuce, mayo, brioche bun" },
+                  { "name": "Veggie Power Burger", "diet": ["veg", "gfa"], "price": "17", "desc": "black bean patty, avocado, greens" },
+                  { "name": "Chicken Bacon Ranch Wrap", "price": "16", "desc": "crispy or grilled chicken, bacon, ranch" },
+                  { "name": "Buffalo Crunch Wrap", "price": "16", "desc": "crispy chicken, buffalo, lettuce, tomato, ranch" }
+                ]
+              },
+              { "rule": "stripe" },
+              {
+                "name": "Sides",
+                "layout": "pairs",
+                "items": [
+                  { "name": "Sweet Potato Fries", "price": "8" },
+                  { "name": "Mac & Cheese", "price": "9" },
+                  { "name": "Roasted Brussels", "price": "9" },
+                  { "name": "Fries", "price": "7" },
+                  { "name": "Steamed Broccoli", "price": "7" },
+                  { "name": "Zucchini Fries", "price": "12" }
+                ]
+              }
+            ],
+            [
+              {
+                "name": "Plates",
+                "items": [
+                  { "name": "Steak Tips", "diet": ["gfa"], "price": "22", "desc": "garlic herb butter, crispy fries" },
+                  { "name": "Crispy-Skin Salmon", "diet": ["gfa"], "price": "29", "desc": "lemon-herb butter, wild rice, seasonal vegetables" },
+                  { "name": "Half Roasted Chicken", "diet": ["gfa"], "price": "22", "desc": "thyme jus, roasted potatoes, vegetables" },
+                  { "name": "Pasta Primavera Verde", "diet": ["veg"], "price": "19", "desc": "seasonal vegetables, parmesan" },
+                  { "name": "Build Your Own Stir Fry", "price": "22", "desc": "base + protein + veggies + sauce, add-ons available" }
+                ]
+              },
+              { "rule": "stripe" },
+              {
+                "feature": "The Bar",
+                "link": "menu-drinks.html",
+                "items": [
+                  { "name": "Ask your server about the specialty cocktail menu", "desc": "courtside cocktails · wine · draft beer · zero-proof" }
+                ]
+              },
+              { "rule": "stripe" },
+              {
+                "name": "Desserts",
+                "style": "gold",
+                "items": [
+                  { "name": "Chocolate Lava Cake", "diet": ["veg"], "price": "11", "desc": "warm molten center, powdered sugar, vanilla ice cream" },
+                  { "name": "Seasonal Sorbet", "diet": ["veg", "gf"], "price": "9", "desc": "rotating flavors, fresh fruit garnish" },
+                  { "name": "Chocolate Chip Cookies", "price": "8", "desc": "warm, fresh-baked, soft centers" }
+                ]
+              }
+            ]
+          ]
         }
-      ]
-    },
-    {
-      "name": "Flatbreads",
-      "items": [
-        {
-          "name": "Margherita",
-          "price": "12",
-          "desc": "Tomato, fresh mozzarella, basil"
-        },
-        {
-          "name": "Hot Honey Pepperoni",
-          "price": "14",
-          "desc": "Cup pepperoni, mozzarella, hot honey"
-        },
-        {
-          "name": "Veggie",
-          "price": "13",
-          "desc": "Roasted vegetables, mozzarella, pesto"
-        }
-      ]
-    },
-    {
-      "name": "Handhelds",
-      "lead": "All served with fries",
-      "items": [
-        {
-          "name": "Chicken Pesto Sandwich",
-          "price": "16",
-          "desc": "Grilled chicken, mozzarella, tomato, brioche"
-        },
-        {
-          "name": "Smash Burger",
-          "price": "17",
-          "desc": "Two patties, American, pickles, house sauce"
-        },
-        {
-          "name": "Hot Dog",
-          "price": "10",
-          "desc": "All-beef, grilled, toasted bun"
-        },
-        {
-          "name": "Sausage & Peppers",
-          "price": "13",
-          "desc": "Italian sausage, peppers, onions, sub roll"
-        }
-      ]
-    },
-    {
-      "name": "Mains",
-      "lead": "All served with two sides",
-      "items": [
-        {
-          "name": "Steak Tips",
-          "price": "22",
-          "desc": "Marinated sirloin tips"
-        },
-        {
-          "name": "Half Chicken",
-          "price": "22",
-          "desc": "Herb roasted, pan jus"
-        },
-        {
-          "name": "Short Rib",
-          "price": "22",
-          "desc": "Red wine braised, crispy onions"
-        }
-      ]
-    },
-    {
-      "name": "Desserts",
-      "items": [
-        {
-          "name": "Whoopie Pie",
-          "price": "8",
-          "desc": "Chocolate cake, vanilla cream filling"
-        },
-        {
-          "name": "Chocolate Chip Cookies",
-          "price": "6",
-          "desc": "Three, warm from the oven"
-        }
-      ]
-    },
-    {
-      "name": "Sides",
-      "items": [
-        {
-          "name": "Fries",
-          "price": "5"
-        },
-        {
-          "name": "Mashed Potatoes",
-          "price": "5"
-        },
-        {
-          "name": "Mixed Veggies",
-          "price": "5"
-        },
-        {
-          "name": "Small House Salad",
-          "price": "6"
-        }
-      ]
+      ],
+      "footer": {
+        "script": "Courts. Community. Cocktails.",
+        "legend": true,
+        "lines": ["eleveno.com · @elevenopickleball"]
+      }
     }
   ],
   "notes": [
-    "Kitchen open noon to close.",
-    "Ask your server about the bar list: courtside cocktails, wine, draft beer and zero-proof.",
     "Consuming raw or under-cooked meats, poultry, seafood, shellfish or eggs may increase your risk of food-borne illness.",
     "Before placing your order, please inform your server if a person in your party has a food allergy."
   ]
