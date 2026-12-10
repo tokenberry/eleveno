@@ -19,7 +19,7 @@
     },
     {
       "label": "Shop",
-      "href": "https://eleveno.checkoutstores.com/"
+      "page": "shop"
     }
   ],
   "cta": {

@@ -665,6 +665,13 @@ button,input,select,textarea{font-family:inherit}
 .phero .shell{position:relative;text-align:center}
 .phero h1{font-family:var(--display);font-size:clamp(44px,7vw,76px);line-height:.9;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
 .phero h1 span{color:var(--gold)}
+/* Shop page: the embedded Fulfill Engine store. Its height is set by
+   assets/shop.js from the store's own messages; min-height covers the moment
+   before the first one arrives. */
+.band.shop{padding:48px 0 64px}
+.shop__frame{display:block;width:100%;min-height:500px;border:0}
+.shop__alt{margin-top:20px;text-align:center;font-size:14px;font-weight:600;color:var(--ink-mute)}
+.shop__alt a{color:var(--blue);font-weight:700}
 /* A margin-left between two inline buttons leaves the second one indented and
    flush against the first once they wrap; a flex row gaps both ways. */
 .phero__actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
