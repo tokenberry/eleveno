@@ -1347,6 +1347,11 @@ for (const f of pageFiles) {
     popup: popupHtml,
     planPerks: renderPlanPerks(memberships.plans.winter),
     planCta: renderPlanCta(memberships.plans.winter),
+    /* The home page card links straight to the same checkout; with no link yet
+       it points at the memberships page instead, which explains the front desk. */
+    homePlanCta: memberships.plans.winter.subscribeUrl
+      ? `          <a class="btn btn--navy mcard__cta" href="${memberships.plans.winter.subscribeUrl}">Sign up now &rarr;</a>`
+      : `          <a class="btn btn--navy mcard__cta" href="membership-bundles.html">See the membership &rarr;</a>`,
     membershipFaqs: renderMembershipFaqs(),
     scriptTag: ['nav'].concat(meta.script ? [meta.script] : [])
       // the popup's script ships only on the pages that actually get a popup
