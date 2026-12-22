@@ -656,6 +656,14 @@ button,input,select,textarea{font-family:inherit}
 .mcard__label{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--on-navy-mute)}
 .mcard__k{font-family:var(--display);font-size:40px;line-height:1;color:var(--gold);margin-top:10px}
 .mcard h3{font-family:var(--display);font-size:24px;text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+/* A just-launched plan leads the row: gold card, navy type, its own button. */
+.mcard--feature{background:var(--gold);color:var(--navy-deep);box-shadow:0 14px 32px rgba(245,183,14,.35)}
+.mcard--feature .mcard__label{color:var(--navy)}
+.mcard--feature .mcard__k,.mcard--feature .mcard__desc{color:var(--navy-deep)}
+.mcard__flag{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:999px;
+  background:var(--navy-deep);color:var(--gold);font-weight:700;letter-spacing:1.5px}
+.mcard__cta{align-self:flex-start;margin-top:auto;font-size:15px;padding:12px 20px}
+.mcard--feature .mcard__desc{margin-bottom:20px}
 .mcard__desc{font-size:14px;line-height:1.6;font-weight:500;color:var(--on-navy);margin-top:12px}
 .memb__cta{text-align:center;margin-top:34px}
 
@@ -665,6 +673,13 @@ button,input,select,textarea{font-family:inherit}
 .phero .shell{position:relative;text-align:center}
 .phero h1{font-family:var(--display);font-size:clamp(44px,7vw,76px);line-height:.9;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
 .phero h1 span{color:var(--gold)}
+/* Shop page: the embedded Fulfill Engine store. Its height is set by
+   assets/shop.js from the store's own messages; min-height covers the moment
+   before the first one arrives. */
+.band.shop{padding:48px 0 64px}
+.shop__frame{display:block;width:100%;min-height:500px;border:0}
+.shop__alt{margin-top:20px;text-align:center;font-size:14px;font-weight:600;color:var(--ink-mute)}
+.shop__alt a{color:var(--blue);font-weight:700}
 /* A margin-left between two inline buttons leaves the second one indented and
    flush against the first once they wrap; a flex row gaps both ways. */
 .phero__actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
