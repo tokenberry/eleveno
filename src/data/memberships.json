@@ -78,8 +78,8 @@
           ]
         }
       ],
-      "subscribeUrl": "",
-      "_comment": "subscribeUrl: the PodPlay checkout for this plan. Empty for now: PodPlay's winter-membership page lists a $450 plan that does not match this offer, so the button calls the front desk instead. Paste the correct link here and the button becomes Get Membership."
+      "subscribeUrl": "https://eleveno.podplay.app/account/memberships/2027-winter-membership-one-time?",
+      "_comment": "subscribeUrl: the PodPlay checkout for this plan. It drives the Get Membership button on the memberships page and the Sign Up button on the home page. Leave it empty and both fall back to the front desk."
     }
   },
   "credits": {
