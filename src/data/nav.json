@@ -10,6 +10,10 @@
       "page": "pickleball"
     },
     {
+      "label": "Leagues",
+      "page": "leagues"
+    },
+    {
       "label": "Eat &amp; Drink",
       "page": "menu-food"
     },
@@ -36,8 +40,7 @@
         },
         {
           "label": "Leagues",
-          "page": "pickleball",
-          "hash": "leagues"
+          "page": "leagues"
         },
         {
           "label": "Open Play",
