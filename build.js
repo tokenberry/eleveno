@@ -20,6 +20,7 @@ const nav = JSON.parse(read(path.join(SRC, 'data', 'nav.json')));
 const site = JSON.parse(read(path.join(SRC, 'data', 'site.json')));
 const memberships = JSON.parse(read(path.join(SRC, 'data', 'memberships.json')));
 const calendar = JSON.parse(read(path.join(SRC, 'data', 'events.json')));
+const leagues = JSON.parse(read(path.join(SRC, 'data', 'leagues.json')));
 const reviews = JSON.parse(read(path.join(SRC, 'data', 'reviews.json')));
 const visit = JSON.parse(read(path.join(SRC, 'data', 'visit.json')));
 const ask = JSON.parse(read(path.join(SRC, 'data', 'ask.json')));
@@ -429,6 +430,45 @@ function schedRow(e) {
          `          <span class="sched__when">${e.when}</span>\n` +
          `          <span class="sched__what">${e.title}</span>` +
          `${cta}\n        </div>`;
+}
+
+assertNoEntities('leagues', leagues);
+Object.assign(leagues, escapeDeep(leagues));
+
+/* The leagues page lists every event in the Leagues category, grouped by its
+   `group` in the order the groups first appear. */
+function renderLeagues() {
+  const list = (calendar.events || []).filter(e => e.category === 'Leagues');
+  if (!list.length) return `        <p class="lgempty">New league seasons are being set up. <a href="${leagues.allLeaguesUrl}">See leagues on the app &rarr;</a></p>`;
+  const groups = [...new Set(list.map(e => e.group || 'Leagues'))];
+  return groups.map(g => `        <section class="lggroup" aria-label="${g}">
+          <h3 class="lggroup__h">${g}</h3>
+          <div class="lgcards">
+${list.filter(e => (e.group || 'Leagues') === g).map(e => {
+    const [day, ...time] = String(e.when).split('·').map(x => x.trim());
+    const cta = e.url ? `
+              <a class="lgcard__cta" href="${e.url}">${e.ctaLabel || 'Sign Up'} &rarr;</a>` : '';
+    return `            <article class="lgcard"${endsAttr(e)}>
+              <p class="lgcard__day">${day}</p>
+              <h4 class="lgcard__name">${e.title}</h4>
+              <p class="lgcard__time">${time.join(' · ')}</p>${cta}
+            </article>`;
+  }).join('\n')}
+          </div>
+        </section>`).join('\n');
+}
+
+function renderCorporate() {
+  const c = leagues.corporate;
+  const size = imageSize(c.photo);
+  return `      <div class="corp__frame">
+        <img class="corp__img" src="assets/${c.photo}" alt="${c.photoAlt}" width="${size.w}" height="${size.h}" loading="lazy" decoding="async">
+        <div class="corp__copy">
+          <h2 id="corporate-h">${c.heading}</h2>
+${c.paragraphs.map(p => `          <p>${p}</p>`).join('\n')}
+          <a class="corp__cta" href="${c.ctaPage}"><span aria-hidden="true"></span>${c.ctaLabel}</a>
+        </div>
+      </div>`;
 }
 
 function emptyRow() {
@@ -1325,6 +1365,9 @@ for (const f of pageFiles) {
     drinksNotes: menus.drinks.notes.map(n => `        <p>${n}</p>`).join('\n'),
     eventRows: renderEvents(),
     calendarRows: renderCalendar(),
+    leagues,
+    leagueGroups: renderLeagues(),
+    corporateLeague: renderCorporate(),
     marqueeTrack: renderMarquee(),
     partners,
     partnerLogos: renderPartners(),

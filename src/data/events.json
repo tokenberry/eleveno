@@ -1,5 +1,5 @@
 {
-  "_comment": "The programme calendar, transcribed from the ELEVENO PB Programs Calendar. `category` groups the calendar page and drives its filter chips. `home` picks the short list on the home page — flip it to change what is highlighted there; the calendar page always shows everything. Prices are deliberately absent: the booking system quotes them at the point of sale, so they cannot go stale here. `ends` (YYYY-MM-DD) is the last day of a dated event: from the day after, the build leaves it out and the browser hides it, so a past event never shows even before anyone deletes it. Leave it off weekly programmes.",
+  "_comment": "The programme calendar, transcribed from the ELEVENO PB Programs Calendar. `category` groups the calendar page and drives its filter chips. `home` picks the short list on the home page — flip it to change what is highlighted there; the calendar page always shows everything. Prices are deliberately absent: the booking system quotes them at the point of sale, so they cannot go stale here. `ends` (YYYY-MM-DD) is the last day of a dated event: from the day after, the build leaves it out and the browser hides it, so a past event never shows even before anyone deletes it. Leave it off weekly programmes. A league may carry `group`, its heading on the leagues page; leagues.html lists every event in the Leagues category, so adding or removing a league here updates both pages.",
   "viewAllUrl": "calendar.html",
   "categoryOrder": [
     "Special Events",
@@ -141,7 +141,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a04413-bf0c-744b-a361-04bdcd3f39ea",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Coed DUPR Leagues"
     },
     {
       "when": "TUE · 6–8:30 PM",
@@ -150,7 +151,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a04417-b0f1-744b-a367-7bdef803de95",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": true
+      "home": true,
+      "group": "Coed DUPR Leagues"
     },
     {
       "when": "THU · 6–8:30 PM",
@@ -159,7 +161,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a0441a-5cb6-744b-a36f-3c575f5f9c0a",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Coed DUPR Leagues"
     },
     {
       "when": "MON · 6–8 PM",
@@ -177,7 +180,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a04427-a339-744b-a37d-bc67e440bee3",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Women's Leagues"
     },
     {
       "when": "MON · 8:00–10:00 AM",
@@ -186,7 +190,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a0442a-3fc5-744b-a385-7bf5cdddf875",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Women's Leagues"
     },
     {
       "when": "THU · 8:00–10:00 AM",
@@ -195,7 +200,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a0442c-2ffe-744b-a38a-e4f2dfb641b6",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Women's Leagues"
     },
     {
       "when": "FRI · 11–1 PM",
@@ -204,7 +210,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a0442f-3f8f-744b-a392-1844afaecf0a",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Masters Leagues (55+)"
     },
     {
       "when": "TUE · 11–1 PM",
@@ -213,7 +220,8 @@
       "url": "https://eleveno.podplay.app/community/events/01a04433-4421-744b-a39e-aa3101140b28",
       "ctaLabel": "Sign Up",
       "featured": false,
-      "home": false
+      "home": false,
+      "group": "Masters Leagues (55+)"
     },
     {
       "when": "WED, SAT · 11–1 PM",

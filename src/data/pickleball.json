@@ -12,8 +12,8 @@
       "name": "Leagues",
       "lead": "A season, a team, a standings table.",
       "body": "Organised play across skill divisions, running in seasons through the year. Sign up as a full team or as an individual and we will place you. Divisions and start dates are listed on the booking system.",
-      "ctaLabel": "See current leagues",
-      "ctaUrl": "https://eleveno.podplay.app/community/events?tag=Leagues"
+      "ctaLabel": "See our leagues",
+      "ctaUrl": "leagues.html"
     },
     {
       "name": "Lessons & Clinics",

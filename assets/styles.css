@@ -100,6 +100,13 @@ button,input,select,textarea{font-family:inherit}
 .nav__logo img{height:40px;width:auto;display:block}
 .nav__links{display:flex;gap:30px;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--on-navy);flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .nav__end{display:flex;align-items:center;gap:30px}
+/* Six links plus the button: between the desktop and the menu-button layouts,
+   tighten the spacing so the links stay on one line. */
+@media (min-width:961px) and (max-width:1180px){
+  .nav__inner,.nav__end{gap:18px}
+  .nav__links{gap:18px;font-size:12px;letter-spacing:.6px}
+  .nav__cta{padding:11px 16px}
+}
 .nav__cta{background:var(--gold);color:var(--navy);padding:12px 22px;border-radius:999px;white-space:nowrap}
 /* The menu button is mobile-only. The checkbox stays in the DOM at every width
    so the :checked sibling selectors below have something to hang off. */
@@ -1820,6 +1827,46 @@ textarea.einput{resize:vertical;min-height:110px}
 @media (max-width:700px){
   .pstrip{grid-template-columns:1fr}
   .pstrip__img{aspect-ratio:16/10}
+}
+
+
+/* ---------- leagues page ---------- */
+.lggroup + .lggroup{margin-top:40px}
+.lggroup__h{font-family:var(--display);font-size:24px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);
+  padding-bottom:10px;border-bottom:3px solid var(--navy);margin-bottom:18px}
+.lgcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lgcard{display:flex;flex-direction:column;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:22px 22px 20px}
+.lgcard__day{align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--navy);
+  font-family:var(--display);font-size:14px;letter-spacing:1.2px;text-transform:uppercase}
+.lgcard__name{font-family:var(--heavy);font-size:18px;line-height:1.3;color:var(--navy);margin-top:14px}
+.lgcard__time{font-family:var(--mono);font-size:13px;letter-spacing:.5px;color:var(--ink-mute);margin-top:6px}
+.lgcard__cta{margin-top:auto;padding-top:18px;font-weight:800;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--blue)}
+.lgcard__cta:hover{color:var(--navy)}
+.lgnote,.lgempty{max-width:720px;margin:34px auto 0;text-align:center;font-size:16px;font-weight:600;color:var(--navy)}
+.lgnote a,.lgempty a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* Corporate leagues: a framed panel, photo left with two swept corners, copy right. */
+.corp{background:var(--cream);padding:72px 0 80px}
+.corp__frame{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;
+  padding:56px 48px;border:3px solid var(--navy);border-radius:0 90px 0 0;box-shadow:0 0 0 7px var(--cream),0 0 0 10px var(--gold)}
+.corp__img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px 120px 12px 120px}
+.corp__copy h2{font-family:var(--display);font-size:clamp(38px,4.6vw,58px);line-height:.95;letter-spacing:.5px;text-transform:uppercase;color:var(--navy)}
+.corp__copy p{font-size:16.5px;line-height:1.65;color:var(--ink-soft);margin-top:18px}
+.corp__copy h2 + p{margin-top:22px}
+.corp__cta{position:relative;display:inline-flex;align-items:center;margin-top:30px;padding:10px 0 10px 22px;
+  font-family:var(--display);font-size:20px;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);isolation:isolate}
+.corp__cta span{position:absolute;left:0;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;background:var(--gold);z-index:-1;transition:width .25s}
+.corp__cta:hover span{width:calc(100% + 24px);border-radius:999px}
+.corp__cta::after{content:" \2192";position:relative;margin-left:8px}
+@media (max-width:960px){
+  .lgcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .corp__frame{grid-template-columns:minmax(0,1fr);gap:32px;padding:36px 28px;border-radius:0 60px 0 0}
+}
+@media (max-width:520px){
+  .lgcards{grid-template-columns:minmax(0,1fr)}
+  .corp{padding:48px 0 56px}
+  .corp__frame{padding:26px 18px 30px;border-radius:0 44px 0 0}
+  .corp__img{border-radius:10px 70px 10px 70px}
 }
 
 /* ---------- promotional modal ---------- */
