@@ -1,0 +1,19 @@
+{
+  "_comment": "The leagues page. The leagues themselves are not here: they are every event in the Leagues category of events.json, grouped by each one's `group`, so the calendar and this page cannot disagree. This file holds the page's own copy and the corporate league section. Write characters, not HTML entities; the build escapes them.",
+  "eyebrow": "WINTER SEASON · STARTS THE FIRST WEEK OF JANUARY",
+  "lead": "A standing night on court, a regular crew and a season to play for. Find your division below and sign up on the app.",
+  "allLeaguesUrl": "https://eleveno.podplay.app/community/events?tag=Leagues",
+  "memberNote": "Winter members get 10% off league fees.",
+  "corporate": {
+    "heading": "Book a Corporate League",
+    "paragraphs": [
+      "Looking for a better way to bring your team together? Host a corporate pickleball league at ELEVENO. Whether you want to build camaraderie, entertain clients or add something new to your employee wellness program, we'll shape a league around your group.",
+      "Corporate leagues come with reserved court time every week for a set number of weeks, so your team has a standing night to play, compete and connect. Add food and beverage packages from our kitchen and two bars, meeting space or a social area, and league night becomes a team event.",
+      "Tell us about your company and we'll build a league that's as competitive, or as social, as you want it."
+    ],
+    "ctaLabel": "Plan a corporate league",
+    "ctaPage": "private-events.html#inquire",
+    "photo": "corporate-league.jpg",
+    "photoAlt": "Four teammates in matching purple shirts raising their pickleball paddles on court"
+  }
+}
