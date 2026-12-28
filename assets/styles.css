@@ -472,6 +472,28 @@ button,input,select,textarea{font-family:inherit}
 .pricing{background:var(--surface);padding:72px 0 80px}
 .pricing .section-head{margin-bottom:30px}
 .pricing .section-head h2{font-size:clamp(34px,4.8vw,52px)}
+.rates{max-width:880px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;
+  background:var(--navy);color:var(--cream);border-radius:20px;padding:30px}
+.rates__flag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--navy);font-family:var(--display);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.rates h3{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.5px;text-transform:uppercase;margin-top:12px}
+.rates__head p:last-child{font-size:14.5px;line-height:1.6;color:var(--on-navy);margin-top:12px}
+.rates__wrap{background:#fff;color:var(--navy);border-radius:14px;overflow:hidden}
+.rates table{width:100%;border-collapse:collapse;font-size:14px}
+.rates th,.rates td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #0b1b3f1f}
+.rates tbody tr:last-child th,.rates tbody tr:last-child td{border-bottom:0}
+.rates thead th{font-family:var(--display);font-size:20px;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.rates thead th:nth-child(2){color:var(--blue)}
+.rates thead th:nth-child(3){color:var(--green)}
+.rates thead th span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.5px;text-transform:none;color:var(--ink-mute);margin-top:4px}
+.rates tbody th{font-weight:800;white-space:nowrap}
+.rates td{font-weight:600;line-height:1.45}
+.rates__foot{grid-column:1/-1;margin-top:-8px;font-family:var(--mono);font-size:12px;color:var(--on-navy-mute)}
+.rates__foot a{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+@media (max-width:760px){
+  .rates{grid-template-columns:minmax(0,1fr);padding:24px 18px;gap:20px}
+  .rates th,.rates td{padding:11px 9px;font-size:13px}
+  .rates thead th{font-size:17px}
+}
 .pricing__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .price{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:24px}
 .price--dark{background:var(--navy)}
@@ -482,11 +504,6 @@ button,input,select,textarea{font-family:inherit}
 .price--dark .price__t{color:var(--cream)}
 .price__m{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-top:8px}
 .price--dark .price__m{color:var(--on-navy-mute)}
-.pricing__notice{max-width:760px;margin:22px auto 0;padding:14px 20px;border:2px solid var(--gold);border-radius:12px;
-  background:#fff;text-align:center;font-size:15px;line-height:1.55;font-weight:600;color:var(--navy)}
-.pricing__notice b{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:4px;background:var(--gold);
-  font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;vertical-align:1px}
-.pricing__notice a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pricing__cta{text-align:center;margin-top:26px}
 
 /* ---------- private events ---------- */
@@ -1475,7 +1492,7 @@ textarea.einput{resize:vertical;min-height:110px}
   letter-spacing:1px;text-transform:uppercase;padding:16px 30px;border:0;border-radius:999px;cursor:pointer}
 .form__submit button:hover{opacity:.9}
 .form__small{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-mute);margin-top:14px;text-align:center}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hp,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hp input{width:1px}
 
 /* ---------- responsive (additions; source design has none) ---------- */
