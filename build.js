@@ -746,9 +746,6 @@ function renderEtiquette() {
           </article>`).join('\n');
 }
 
-/* Credit bundles. The row is named by the saving, so that number must be
-   derived rather than typed — and `was` is checked against the open-play rate,
-   which catches a typo in any of the four figures. */
 /* The fall perks arrive as two named groups rather than one list, so the card
    mirrors the flyer: pickleball on one side, food and drink on the other. */
 /* Dated banners, rendered only while site.json carries a promo block. Taking
@@ -864,22 +861,6 @@ ${g.items.map(i => `                <li><span>${i.new ? '<b class="perk-new">New
             </section>`).join('\n');
 }
 
-/* The play count and the saving, checked. A bundle whose "was" is not the play
-   count at the open play rate is a typo advertising a discount that is not
-   there, so it fails the build rather than reaching a customer. Shared with the
-   email build below: the page and the newsletter quote the same numbers, so
-   they had better derive them the same way. */
-function creditBundle(b) {
-  const c = memberships.credits;
-  const plays = b.buy + b.free;
-  const save = b.was - b.now;
-  if (b.was !== plays * c.openPlayRate) {
-    throw new Error(`credit bundle "buy ${b.buy} get ${b.free}": ${plays} plays at $${c.openPlayRate} is $${plays * c.openPlayRate}, not the $${b.was} listed`);
-  }
-  if (save <= 0) throw new Error(`credit bundle "buy ${b.buy} get ${b.free}" saves nothing`);
-  return { plays, save };
-}
-
 /* The membership FAQ, set like the pickleball page's. */
 function renderMembershipFaqs() {
   return (memberships.faqs || []).map(f => `          <div class="faq">
@@ -899,14 +880,42 @@ function renderPlanCta(plan) {
           <p class="plan__alt">Or join at the front desk, ${site.addressLine1}.</p>`;
 }
 
+/* Virtual Credit Deals. The bonus and the per-session price are worked out
+   here, never typed, and a deal that gives nothing extra fails the build. */
+const usd = n => '$' + n.toLocaleString('en-US');
+function creditDeals() {
+  return (memberships.credits.deals || []).filter(x => x.show !== false);
+}
+/* What a deal gets you and what that is worth, derived once. Shared with the
+   email build below: the page and the newsletter quote the same deals, so they
+   had better work the numbers out the same way. */
+function creditDealFacts(x) {
+  if (x.sessions) {
+    const per = x.price / x.sessions;
+    return {
+      get: `${x.sessions} open play sessions`,
+      tag: `${usd(Math.round(per * 100) / 100)} a session`,
+    };
+  }
+  const bonus = x.value - x.price;
+  if (!(bonus > 0)) throw new Error(`credit deal "${x.name}": ${usd(x.price)} for ${usd(x.value)} gives no bonus`);
+  return { get: `${usd(x.value)} in credits`, tag: `${usd(bonus)} free` };
+}
 function renderCredits() {
-  const c = memberships.credits;
-  return c.bundles.map(b => {
-    const { plays, save } = creditBundle(b);
-    return `            <tr>
-              <th scope="row">Save $${save}<small>${plays} open plays &mdash; buy ${b.buy}, get ${b.free} free</small></th>
-              <td class="was">$${b.was}</td><td class="now">$${b.now}</td>
-            </tr>`;
+  return creditDeals().map(x => {
+    const { get, tag } = creditDealFacts(x);
+    const cta = x.cta === 'contact'
+      ? `<a class="deal__cta" href="mailto:${site.email}?subject=Corporate%20credits">Contact us</a>`
+      : `<a class="deal__cta" href="${site.orderingUrl}">Buy now</a>`;
+    return `        <article class="deal">
+          <p class="deal__tag">${tag}</p>
+          <h3>${x.name}</h3>
+          <p class="deal__price">${usd(x.price)}</p>
+          <p class="deal__get">gets you ${get}</p>
+          <p class="deal__body">${x.body}</p>
+          <p class="deal__covers"><b>Covers</b> ${x.covers}</p>
+          ${cta}
+        </article>`;
   }).join('\n');
 }
 
@@ -1325,7 +1334,6 @@ for (const f of pageFiles) {
     sampleMenu: renderSampleMenu(),
     spaceItems: renderSpace(),
     swagItems: renderSwag(),
-    creditRows: renderCredits(),
     estimator,
     estStepDots: renderStepDots(),
     estVenueEnv: estCards(estimator.venue.environments, 'venue-environment', 'ecard'),
@@ -1365,6 +1373,7 @@ for (const f of pageFiles) {
     drinksNotes: menus.drinks.notes.map(n => `        <p>${n}</p>`).join('\n'),
     eventRows: renderEvents(),
     calendarRows: renderCalendar(),
+    creditDeals: renderCredits(),
     leagues,
     leagueGroups: renderLeagues(),
     corporateLeague: renderCorporate(),
@@ -1549,19 +1558,19 @@ function renderEmailEvents() {
 }
 
 function renderEmailCredits() {
-  return memberships.credits.bundles.map(b => {
-    const { plays, save } = creditBundle(b);
+  return creditDeals().map(x => {
+    const { get, tag } = creditDealFacts(x);
     return `  <tr>
     <td class="pad" style="background-color:#F5F0E4;padding:10px 32px 0 32px;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#ffffff;border-radius:10px;">
         <tr>
           <td class="stack" valign="middle" style="padding:16px 18px;">
-            <p style="margin:0 0 3px 0;font-family:'Anton',Impact,'Arial Narrow',Arial,sans-serif;font-size:22px;line-height:24px;letter-spacing:1px;color:#0E2350;">SAVE $${save}</p>
-            <p style="margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#5a5c66;">${plays} open plays &mdash; buy ${b.buy}, get ${b.free} free</p>
+            <p style="margin:0 0 3px 0;font-family:'Anton',Impact,'Arial Narrow',Arial,sans-serif;font-size:22px;line-height:24px;letter-spacing:1px;color:#0E2350;">${x.name.toUpperCase()}</p>
+            <p style="margin:0 0 3px 0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#5a5c66;">Gets you ${get} &mdash; ${tag}</p>
+            <p style="margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5a5c66;"><b>Covers</b> ${x.covers}</p>
           </td>
           <td class="stack-right" valign="middle" align="right" width="130" style="padding:16px 18px 16px 0;font-family:Archivo,Arial,Helvetica,sans-serif;">
-            <span style="font-size:15px;line-height:22px;color:#5a5c66;text-decoration:line-through;">$${b.was}</span>
-            <span style="font-size:22px;line-height:24px;font-weight:700;color:#0E2350;">&nbsp;$${b.now}</span>
+            <span style="font-size:22px;line-height:24px;font-weight:700;color:#0E2350;">${usd(x.price)}</span>
           </td>
         </tr>
       </table>
@@ -1662,16 +1671,14 @@ if (emailFiles.length) {
         ? 'One price for the whole season, and joining late costs less &mdash; the price is prorated to the days that are actually left, so there is no penalty for signing up mid-season.'
         : 'One price for the whole season, however far into it you join, good right through the end of the season.',
       creditsLead: memberships.credits.lead,
-      creditsExclusions: memberships.credits.exclusions,
       creditsEyebrow: memberships.credits.eyebrow,
       creditsHeading: memberships.credits.heading,
-      /* The bundles are a price table: the site publishes what they cost, and
-         nothing anywhere sells them. A "Buy credits" button landing on that
-         page promises a checkout that is not there, so the label follows the
-         data — add a `buyUrl` to credits in memberships.json and the button
-         becomes the real thing, otherwise it sends people to the prices. */
-      creditsCtaUrl: memberships.credits.buyUrl || abs('membership-bundles.html'),
-      creditsCtaLabel: memberships.credits.buyUrl ? 'Buy credits' : 'See the bundles',
+      /* Credits are sold through online ordering, so the button goes straight
+         there. `buyUrl` on credits in memberships.json overrides it if the
+         checkout ever moves; with neither, the button falls back to the page
+         that lists the deals rather than promising a checkout. */
+      creditsCtaUrl: memberships.credits.buyUrl || site.orderingUrl || abs('membership-bundles.html'),
+      creditsCtaLabel: (memberships.credits.buyUrl || site.orderingUrl) ? 'Buy credits' : 'See the deals',
       emailEvents: renderEmailEvents(),
       emailCredits: renderEmailCredits(),
       emailHours: renderEmailHours(),
