@@ -82,35 +82,6 @@
       "_comment": "subscribeUrl: the PodPlay checkout for this plan. It drives the Get Membership button on the memberships page and the Sign Up button on the home page. Leave it empty and both fall back to the front desk."
     }
   },
-  "credits": {
-    "eyebrow": "PREPAY AND SAVE",
-    "heading": "Virtual Credit Bundles",
-    "lead": "Virtual credits can be used on all pickleball-related programming.*",
-    "exclusions": "*Excludes private lessons and advanced-level clinics.",
-    "note": "OPEN PLAY CREDITS • APPLIED AUTOMATICALLY AT BOOKING",
-    "openPlayRate": 15,
-    "_comment": "Rows are named by what you save, since that is the reason to buy one. The build works out both the play count (buy + free) and the saving (was - now), and checks `was` really is plays x openPlayRate — so a typo in any number fails the build instead of advertising a discount that is not there.",
-    "bundles": [
-      {
-        "buy": 6,
-        "free": 2,
-        "was": 120,
-        "now": 90
-      },
-      {
-        "buy": 12,
-        "free": 5,
-        "was": 255,
-        "now": 180
-      },
-      {
-        "buy": 20,
-        "free": 9,
-        "was": 435,
-        "now": 300
-      }
-    ]
-  },
   "faqs": [
     {
       "q": "When does it start and end?",
@@ -139,10 +110,6 @@
     {
       "q": "When do winter leagues start?",
       "a": "The first week of January. Members get 10% off league fees."
-    },
-    {
-      "q": "How is it better than the bundle packages?",
-      "a": "Members get $10 indoor open play and a 7-day advanced booking window for courts."
     },
     {
       "q": "How far ahead can members book courts?",
@@ -180,5 +147,49 @@
       "q": "How do I sign up?",
       "a": "At the front desk, 340 Patriot Place, or by calling 774-215-9137."
     }
-  ]
+  ],
+  "credits": {
+    "_comment": "Virtual Credit Deals. `price` is what you pay; `value` is the credit you get (both whole dollars), and the build works out the bonus, so a typo can't advertise a deal that isn't there. A 10-pack style deal uses `sessions` instead of `value` and the build shows the per-session price. `show: false` keeps a deal off the site (Starter is offered after a first visit, at the desk or by email). `cta`: \"buy\" links to online ordering, \"contact\" to email.",
+    "eyebrow": "PREPAY AND SAVE",
+    "heading": "Virtual Credit Deals",
+    "lead": "Load credits onto your account and they come off the price when you book.",
+    "deals": [
+      {
+        "name": "Starter",
+        "price": 150,
+        "value": 165,
+        "body": "For new players after their first visit.",
+        "covers": "Pickleball programming",
+        "cta": "buy",
+        "show": false
+      },
+      {
+        "name": "Standard",
+        "price": 300,
+        "value": 345,
+        "body": "The everyday bundle for regulars.",
+        "covers": "Pickleball programming",
+        "cta": "buy",
+        "show": true
+      },
+      {
+        "name": "Open Play 10-Pack",
+        "price": 130,
+        "sessions": 10,
+        "body": "Ten open play sessions on your account.",
+        "covers": "Open play and Dink & Dine. Not socials, round robins or leagues.",
+        "cta": "buy",
+        "show": true
+      },
+      {
+        "name": "Corporate",
+        "price": 2500,
+        "value": 2750,
+        "body": "One company account your whole team books from.",
+        "covers": "Court time, programs and team events",
+        "cta": "contact",
+        "show": true
+      }
+    ]
+  }
 }

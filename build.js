@@ -746,9 +746,6 @@ function renderEtiquette() {
           </article>`).join('\n');
 }
 
-/* Credit bundles. The row is named by the saving, so that number must be
-   derived rather than typed — and `was` is checked against the open-play rate,
-   which catches a typo in any of the four figures. */
 /* The fall perks arrive as two named groups rather than one list, so the card
    mirrors the flyer: pickleball on one side, food and drink on the other. */
 /* Dated banners, rendered only while site.json carries a promo block. Taking
@@ -883,19 +880,37 @@ function renderPlanCta(plan) {
           <p class="plan__alt">Or join at the front desk, ${site.addressLine1}.</p>`;
 }
 
+/* Virtual Credit Deals. The bonus and the per-session price are worked out
+   here, never typed, and a deal that gives nothing extra fails the build. */
+const usd = n => '$' + n.toLocaleString('en-US');
+function creditDeals() {
+  return (memberships.credits.deals || []).filter(x => x.show !== false);
+}
 function renderCredits() {
-  const c = memberships.credits;
-  return c.bundles.map(b => {
-    const plays = b.buy + b.free;
-    const save = b.was - b.now;
-    if (b.was !== plays * c.openPlayRate) {
-      throw new Error(`credit bundle "buy ${b.buy} get ${b.free}": ${plays} plays at $${c.openPlayRate} is $${plays * c.openPlayRate}, not the $${b.was} listed`);
+  return creditDeals().map(x => {
+    let get, tag;
+    if (x.sessions) {
+      const per = x.price / x.sessions;
+      get = `${x.sessions} open play sessions`;
+      tag = `${usd(Math.round(per * 100) / 100)} a session`;
+    } else {
+      const bonus = x.value - x.price;
+      if (!(bonus > 0)) throw new Error(`credit deal "${x.name}": ${usd(x.price)} for ${usd(x.value)} gives no bonus`);
+      get = `${usd(x.value)} in credits`;
+      tag = `${usd(bonus)} free`;
     }
-    if (save <= 0) throw new Error(`credit bundle "buy ${b.buy} get ${b.free}" saves nothing`);
-    return `            <tr>
-              <th scope="row">Save $${save}<small>${plays} open plays &mdash; buy ${b.buy}, get ${b.free} free</small></th>
-              <td class="was">$${b.was}</td><td class="now">$${b.now}</td>
-            </tr>`;
+    const cta = x.cta === 'contact'
+      ? `<a class="deal__cta" href="mailto:${site.email}?subject=Corporate%20credits">Contact us</a>`
+      : `<a class="deal__cta" href="${site.orderingUrl}">Buy now</a>`;
+    return `        <article class="deal">
+          <p class="deal__tag">${tag}</p>
+          <h3>${x.name}</h3>
+          <p class="deal__price">${usd(x.price)}</p>
+          <p class="deal__get">gets you ${get}</p>
+          <p class="deal__body">${x.body}</p>
+          <p class="deal__covers"><b>Covers</b> ${x.covers}</p>
+          ${cta}
+        </article>`;
   }).join('\n');
 }
 
@@ -1314,7 +1329,6 @@ for (const f of pageFiles) {
     sampleMenu: renderSampleMenu(),
     spaceItems: renderSpace(),
     swagItems: renderSwag(),
-    creditRows: renderCredits(),
     estimator,
     estStepDots: renderStepDots(),
     estVenueEnv: estCards(estimator.venue.environments, 'venue-environment', 'ecard'),
@@ -1354,6 +1368,7 @@ for (const f of pageFiles) {
     drinksNotes: menus.drinks.notes.map(n => `        <p>${n}</p>`).join('\n'),
     eventRows: renderEvents(),
     calendarRows: renderCalendar(),
+    creditDeals: renderCredits(),
     leagues,
     leagueGroups: renderLeagues(),
     corporateLeague: renderCorporate(),

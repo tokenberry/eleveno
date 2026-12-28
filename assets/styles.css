@@ -767,20 +767,7 @@ button,input,select,textarea{font-family:inherit}
 .plan__cta--closed{background:transparent;border:2px solid #ffffff3d;color:var(--on-navy-mute);cursor:default}
 .plan__cta--closed:hover{opacity:1}
 
-.credits{overflow-x:auto}
-.credits table{width:100%;border-collapse:collapse;background:var(--navy);color:var(--cream);border-radius:18px;overflow:hidden;min-width:520px}
-.credits__note{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--blue);text-align:center;margin-bottom:14px}
-.credits th,.credits td{padding:18px 20px;text-align:center;border-bottom:1px solid #ffffff26}
-.credits thead th{font-family:var(--display);font-size:20px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #ffffff40}
 /* the bundle column reads as text, so its heading sits over the names, not centred in the column */
-.credits th:first-child{text-align:left;width:42%}
-.credits thead th:last-child{color:var(--gold)}
-.credits tbody tr:last-child th,.credits tbody tr:last-child td{border-bottom:0}
-.credits tbody th{text-align:left;font-weight:700;font-size:15px;line-height:1.4}
-.credits tbody th small{display:block;font-weight:500;font-size:13px;color:var(--on-navy-mute);margin-top:3px}
-.credits td{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
-.credits .was{color:var(--on-navy-mute)}
-.credits .now{color:var(--gold)}
 
 .progb{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 /* One bundle left, so the two-column track would strand it half-width against
@@ -1588,9 +1575,6 @@ textarea.einput{resize:vertical;min-height:110px}
      user has to pinch back out after every field. */
   .field input,.field select,.field textarea{font-size:16px}
   /* the base min-width leaves a few px of hidden scroll in the 521-860 band */
-  .credits table{min-width:0}
-  .credits th,.credits td{padding:14px 10px}
-  .credits td{font-size:26px}
   /* stack contact links instead of stranding the bullet separators */
   .crosssell__contact a,.events__contact a{display:block;width:fit-content}
   .crosssell__contact,.events__contact{line-height:1.2}
@@ -1606,13 +1590,6 @@ textarea.einput{resize:vertical;min-height:110px}
   /* min-width parked the third column — the discounted price, and the whole
      point of the table — off-screen behind a scroll nobody sees. Tighten the
      cells instead so all three columns fit a phone. */
-  .credits table{min-width:0}
-  .credits th,.credits td{padding:12px 6px}
-  .credits th:first-child{width:46%}
-  .credits thead th{font-size:14px;letter-spacing:.5px}
-  .credits td{font-size:20px}
-  .credits tbody th{font-size:13px}
-  .credits tbody th small{font-size:12px}
   .space__list{grid-template-columns:1fr}
   /* the price is nowrap and the name only breaks on spaces, so on the very
      narrowest phones let the row wrap rather than push past the card edge */
@@ -1868,6 +1845,19 @@ textarea.einput{resize:vertical;min-height:110px}
   .corp__frame{padding:26px 18px 30px;border-radius:0 44px 0 0}
   .corp__img{border-radius:10px 70px 10px 70px}
 }
+
+/* ---------- virtual credit deals ---------- */
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:stretch}
+.deal{display:flex;flex-direction:column;background:var(--navy);color:var(--cream);border-radius:20px;padding:30px 26px}
+.deal__tag{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--navy);font-family:var(--display);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.deal h3{font-family:var(--display);font-size:28px;letter-spacing:.5px;text-transform:uppercase;margin-top:18px}
+.deal__price{font-family:var(--display);font-size:52px;line-height:1;color:var(--gold);margin-top:6px}
+.deal__get{font-weight:800;font-size:15px;margin-top:6px}
+.deal__body{font-size:14.5px;line-height:1.55;color:var(--on-navy);margin-top:16px}
+.deal__covers{font-size:13.5px;line-height:1.5;color:var(--on-navy-mute);margin-top:10px;padding-top:12px;border-top:1px solid #ffffff26;margin-bottom:22px}
+.deal__covers b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.deal__cta{margin-top:auto;align-self:flex-start;border:2px solid var(--cream);color:var(--cream);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px;padding:12px 24px;border-radius:999px}
+.deal__cta:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 
 /* ---------- promotional modal ---------- */
 /* A <dialog> rather than a div: the browser supplies the backdrop, the focus
