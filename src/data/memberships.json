@@ -179,7 +179,7 @@
         "body": "Ten open play sessions on your account.",
         "covers": "Open play and Dink & Dine. Not socials, round robins or leagues.",
         "cta": "buy",
-        "show": true
+        "show": false
       },
       {
         "name": "Corporate",
