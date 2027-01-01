@@ -1,7 +1,7 @@
 <!--meta {
   "slug": "leagues",
   "title": "Pickleball Leagues in Foxborough — ELEVENO",
-  "description": "ELEVENO pickleball leagues in Foxborough, MA: coed DUPR divisions, women's morning and evening leagues and 55+ masters leagues, plus corporate leagues for your company."
+  "description": "ELEVENO pickleball leagues in Foxborough, MA: new winter leagues starting in mid-January, plus corporate leagues for your company."
 }
 -->
 <main>
@@ -13,7 +13,7 @@
       <p class="eyebrow eyebrow--gold">{{leagues.eyebrow}}</p>
       <h1>Pickleball <span>Leagues</span></h1>
       <p class="phero__lead">{{leagues.lead}}</p>
-      <p class="phero__actions"><a class="btn btn--gold" href="#leagues-h">Find your league</a><a class="btn btn--ghost" href="#corporate-h">Corporate leagues</a></p>
+      <p class="phero__actions"><a class="btn btn--gold" href="#leagues-h">New leagues</a><a class="btn btn--ghost" href="#corporate-h">Corporate leagues</a></p>
     </div>
   </section>
 
@@ -21,8 +21,8 @@
   <section class="band band--soft" aria-labelledby="leagues-h">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">PICK YOUR NIGHT</p>
-        <h2 id="leagues-h">Our Leagues</h2>
+        <p class="eyebrow">{{leagues.sectionEyebrow}}</p>
+        <h2 id="leagues-h">{{leagues.sectionHeading}}</h2>
       </div>
 {{leagueGroups}}
       <p class="lgnote">{{leagues.memberNote}} <a href="membership-bundles.html">See the winter membership &rarr;</a></p>

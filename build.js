@@ -436,8 +436,10 @@ assertNoEntities('leagues', leagues);
 Object.assign(leagues, escapeDeep(leagues));
 
 /* The leagues page lists every event in the Leagues category, grouped by its
-   `group` in the order the groups first appear. */
+   `group` in the order the groups first appear. `showLeagues: false` in
+   leagues.json swaps the cards for a short note between seasons. */
 function renderLeagues() {
+  if (leagues.showLeagues === false) return `        <p class="lgempty">${leagues.soonText}</p>`;
   const list = (calendar.events || []).filter(e => e.category === 'Leagues');
   if (!list.length) return `        <p class="lgempty">New league seasons are being set up. <a href="${leagues.allLeaguesUrl}">See leagues on the app &rarr;</a></p>`;
   const groups = [...new Set(list.map(e => e.group || 'Leagues'))];
