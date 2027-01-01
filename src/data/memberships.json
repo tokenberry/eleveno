@@ -39,7 +39,7 @@
             },
             {
               "t": "10% off League Fees",
-              "d": "The winter league season starts the first week of January."
+              "d": "The winter league season starts in mid-January."
             },
             {
               "t": "$5 off Social Programs & Round Robins"
@@ -109,7 +109,7 @@
     },
     {
       "q": "When do winter leagues start?",
-      "a": "The first week of January. Members get 10% off league fees."
+      "a": "Mid-January. Members get 10% off league fees."
     },
     {
       "q": "How far ahead can members book courts?",
@@ -149,7 +149,7 @@
     }
   ],
   "credits": {
-    "_comment": "Virtual Credit Deals. `price` is what you pay; `value` is the credit you get (both whole dollars), and the build works out the bonus, so a typo can't advertise a deal that isn't there. A 10-pack style deal uses `sessions` instead of `value` and the build shows the per-session price. `show: false` keeps a deal off the site (Starter is offered after a first visit, at the desk or by email). `cta`: \"buy\" links to online ordering, \"contact\" to email.",
+    "_comment": "Virtual Credit Deals. `price` is what you pay; `value` is the credit you get (both whole dollars), and the build works out the bonus, so a typo can't advertise a deal that isn't there. A 10-pack style deal uses `sessions` instead of `value` and the build shows the per-session price. `show: false` keeps a deal off the site. `cta`: \"buy\" links to online ordering, \"contact\" to email.",
     "eyebrow": "PREPAY AND SAVE",
     "heading": "Virtual Credit Deals",
     "lead": "Load credits onto your account and they come off the price when you book.",
@@ -158,10 +158,10 @@
         "name": "Starter",
         "price": 150,
         "value": 165,
-        "body": "For new players after their first visit.",
+        "body": "An easy way to start saving.",
         "covers": "Pickleball programming",
         "cta": "buy",
-        "show": false
+        "show": true
       },
       {
         "name": "Standard",
@@ -179,7 +179,7 @@
         "body": "Ten open play sessions on your account.",
         "covers": "Open play and Dink & Dine. Not socials, round robins or leagues.",
         "cta": "buy",
-        "show": true
+        "show": false
       },
       {
         "name": "Corporate",

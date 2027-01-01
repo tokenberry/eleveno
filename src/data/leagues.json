@@ -1,7 +1,11 @@
 {
-  "_comment": "The leagues page. The leagues themselves are not here: they are every event in the Leagues category of events.json, grouped by each one's `group`, so the calendar and this page cannot disagree. This file holds the page's own copy and the corporate league section. Write characters, not HTML entities; the build escapes them.",
-  "eyebrow": "WINTER SEASON · STARTS THE FIRST WEEK OF JANUARY",
-  "lead": "A standing night on court, a regular crew and a season to play for. Find your division below and sign up on the app.",
+  "_comment": "The leagues page. The leagues themselves are not here: they are every event in the Leagues category of events.json, grouped by each one's `group`, so the calendar and this page cannot disagree. This file holds the page's own copy and the corporate league section. Write characters, not HTML entities; the build escapes them. While `showLeagues` is false the page shows `soonText` instead of the league cards; set it to true to bring the cards back, and reword `lead`, `sectionEyebrow` and `sectionHeading` to suit.",
+  "eyebrow": "WINTER SEASON · STARTS MID-JANUARY",
+  "lead": "A standing night on court, a regular crew and a season to play for. New leagues are on the way, with sign-ups on the app.",
+  "showLeagues": false,
+  "sectionEyebrow": "STARTING MID-JANUARY",
+  "sectionHeading": "New Leagues Dropping",
+  "soonText": "Our new winter leagues are almost here. Keep an eye on the app for sign-ups.",
   "allLeaguesUrl": "https://eleveno.podplay.app/community/events?tag=Leagues",
   "memberNote": "Winter members get 10% off league fees.",
   "corporate": {
