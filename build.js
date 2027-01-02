@@ -888,19 +888,24 @@ const usd = n => '$' + n.toLocaleString('en-US');
 function creditDeals() {
   return (memberships.credits.deals || []).filter(x => x.show !== false);
 }
+/* What a deal gets you and what that is worth, derived once. Shared with the
+   email build below: the page and the newsletter quote the same deals, so they
+   had better work the numbers out the same way. */
+function creditDealFacts(x) {
+  if (x.sessions) {
+    const per = x.price / x.sessions;
+    return {
+      get: `${x.sessions} open play sessions`,
+      tag: `${usd(Math.round(per * 100) / 100)} a session`,
+    };
+  }
+  const bonus = x.value - x.price;
+  if (!(bonus > 0)) throw new Error(`credit deal "${x.name}": ${usd(x.price)} for ${usd(x.value)} gives no bonus`);
+  return { get: `${usd(x.value)} in credits`, tag: `${usd(bonus)} free` };
+}
 function renderCredits() {
   return creditDeals().map(x => {
-    let get, tag;
-    if (x.sessions) {
-      const per = x.price / x.sessions;
-      get = `${x.sessions} open play sessions`;
-      tag = `${usd(Math.round(per * 100) / 100)} a session`;
-    } else {
-      const bonus = x.value - x.price;
-      if (!(bonus > 0)) throw new Error(`credit deal "${x.name}": ${usd(x.price)} for ${usd(x.value)} gives no bonus`);
-      get = `${usd(x.value)} in credits`;
-      tag = `${usd(bonus)} free`;
-    }
+    const { get, tag } = creditDealFacts(x);
     const cta = x.cta === 'contact'
       ? `<a class="deal__cta" href="mailto:${site.email}?subject=Corporate%20credits">Contact us</a>`
       : `<a class="deal__cta" href="${site.orderingUrl}">Buy now</a>`;
@@ -1458,11 +1463,14 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 
-// /admin is the CMS, not content; keep it out of the index
+// /admin is the CMS, not content, and /emails/ is campaign source that Netlify
+// happens to publish — a newsletter must not compete with the real pages in
+// search. Keep both out of the index.
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Disallow: /admin/',
+  'Disallow: /emails/',
   '',
   'Sitemap: ' + site.baseUrl + 'sitemap.xml',
   '',
@@ -1472,3 +1480,242 @@ console.log(`sitemap.xml: ${indexable.length} url(s); ${written.length - indexab
 
 console.log('built ' + written.length + ' page(s):');
 for (const w of written) console.log('  ' + w.file.padEnd(20) + (w.bytes / 1024).toFixed(1) + ' KB');
+
+/* ---------- email campaigns ----------
+   Mailchimp campaigns are built from the same JSON the site is, so a price, a
+   season or a schedule can never say one thing on the page and another in the
+   inbox. Sources live in src/emails/, the shell in src/layouts/email.html, and
+   the rendered file lands in emails/<slug>.html — open it in a browser to
+   proof it, then paste it into Mailchimp's Code view.
+
+   Email is not the web. There is no stylesheet (Gmail strips <style> on a
+   forward), no flexbox, no grid and no JavaScript: layout is nested tables,
+   styling is inline, and every URL has to be absolute because a mail client has
+   no origin to resolve a relative path against. The checks at the bottom of
+   this section enforce the last of those, which is the one that silently ships
+   a dead link. */
+
+const abs = rel => site.baseUrl + String(rel).replace(/^\//, '');
+
+/* Email has no CSS to size or crop an image with — no background-size, no
+   object-fit, and width/height have to be attributes on the tag. So both jobs
+   move server-side, to the same Netlify Image CDN the stylesheet already routes
+   its backgrounds through: it takes a width, an optional height and a fit, and
+   hands back a file already framed and already sized for a 600px column rather
+   than shipping the full 1890px original to every inbox.
+
+   Ask for 2x the display size — retina phones are most of the opens, and
+   Netlify clamps to the source's own width, so this can never upscale.
+
+   Pass `ratio` to crop. hero-bar.jpg is the case that needs it: the site zooms
+   to 120% at center 42% to keep the bar scene and drop the dark run of netting
+   along the bottom, and an email that shows the whole frame gets that band. A
+   cover crop to the wider ratio takes the middle of the photo instead. */
+function emailImage(file, width, ratio) {
+  const size = imageSize(file);
+  if (!size) throw new Error(`could not read the dimensions of assets/${file}`);
+  const h = Math.round(ratio ? width / ratio : width * size.h / size.w);
+  const base = site.baseUrl.replace(/\/$/, '') + `/.netlify/images?url=/assets/${file}&w=${width * 2}`;
+  // esc() for the ampersands: a bare & in an href is invalid HTML, and some
+  // clients rewrite the URL when they normalise it.
+  return { url: esc(ratio ? `${base}&h=${h * 2}&fit=cover&position=center` : base), w: width, h };
+}
+
+/* One programme per row: time and title on the left, Sign Up on the right, on a
+   white card. The 10px spacer row is how tables do a gap — margin between <tr>s
+   does not exist. */
+function emailEventRow(e) {
+  const label = (e.ctaLabel || 'Sign Up').toUpperCase();
+  const cta = e.url
+    ? `<a href="${e.url}" style="display:inline-block;padding:11px 20px;background-color:#F5B70E;border-radius:6px;font-family:'Anton',Impact,'Arial Narrow',Arial,sans-serif;font-size:14px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#0E2350;text-decoration:none;">${label}</a>`
+    : `<span style="font-family:Archivo,Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#5a5c66;">Ask at the desk</span>`;
+  return `  <tr>
+    <td class="pad" style="background-color:#DCEAF6;padding:0 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#ffffff;border-radius:10px;">
+        <tr>
+          <td class="stack" valign="middle" style="padding:16px 18px;">
+            <p style="margin:0 0 3px 0;font-family:'Space Mono',Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:1px;color:#1D3F94;">${e.when}</p>
+            <p style="margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;font-weight:600;color:#14161C;">${e.title}</p>
+          </td>
+          <td class="stack-right" valign="middle" align="right" width="130" style="padding:16px 18px 16px 0;">${cta}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr><td style="background-color:#DCEAF6;font-size:10px;line-height:10px;height:10px;">&nbsp;</td></tr>`;
+}
+
+function renderEmailEvents() {
+  const list = (calendar.events || []).filter(e => e.home);
+  if (!list.length) {
+    return `  <tr>
+    <td class="pad" style="background-color:#DCEAF6;padding:0 32px 10px 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#ffffff;border-radius:10px;">
+        <tr><td style="padding:18px;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;color:#5a5c66;">Nothing on the calendar right now — check back soon.</td></tr>
+      </table>
+    </td>
+  </tr>`;
+  }
+  return list.map(emailEventRow).join('\n');
+}
+
+function renderEmailCredits() {
+  return creditDeals().map(x => {
+    const { get, tag } = creditDealFacts(x);
+    return `  <tr>
+    <td class="pad" style="background-color:#F5F0E4;padding:10px 32px 0 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#ffffff;border-radius:10px;">
+        <tr>
+          <td class="stack" valign="middle" style="padding:16px 18px;">
+            <p style="margin:0 0 3px 0;font-family:'Anton',Impact,'Arial Narrow',Arial,sans-serif;font-size:22px;line-height:24px;letter-spacing:1px;color:#0E2350;">${x.name.toUpperCase()}</p>
+            <p style="margin:0 0 3px 0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#5a5c66;">Gets you ${get} &mdash; ${tag}</p>
+            <p style="margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5a5c66;"><b>Covers</b> ${x.covers}</p>
+          </td>
+          <td class="stack-right" valign="middle" align="right" width="130" style="padding:16px 18px 16px 0;font-family:Archivo,Arial,Helvetica,sans-serif;">
+            <span style="font-size:22px;line-height:24px;font-weight:700;color:#0E2350;">${usd(x.price)}</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>`;
+  }).join('\n');
+}
+
+function renderEmailHours() {
+  return (visit.hours || []).map(h =>
+    `              <tr>
+                <td style="font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;color:#9FB0CE;">${h.days}</td>
+                <td align="right" style="font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;color:#DCE3F0;">${h.time}</td>
+              </tr>`).join('\n');
+}
+
+/* Same shape as parsePage, different required fields: an email has a subject
+   line and a preheader rather than a title and a meta description. */
+function parseEmail(file) {
+  const raw = read(file);
+  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
+  if (!m) throw new Error(`${path.basename(file)} is missing its <!--meta {...}--> block`);
+  let meta;
+  try { meta = JSON.parse(m[1]); }
+  catch (e) { throw new Error(`${path.basename(file)} has invalid meta JSON: ${e.message}`); }
+  for (const k of ['slug', 'subject', 'preheader']) {
+    if (!meta[k]) throw new Error(`${path.basename(file)} meta is missing "${k}"`);
+  }
+  return { meta, body: raw.slice(m[0].length) };
+}
+
+const emailDir = path.join(SRC, 'emails');
+const emailFiles = fs.existsSync(emailDir)
+  ? fs.readdirSync(emailDir).filter(f => f.endsWith('.html')).sort() : [];
+
+if (emailFiles.length) {
+  const emailLayout = read(path.join(SRC, 'layouts', 'email.html'));
+  const outDir = path.join(ROOT, 'emails');
+  fs.mkdirSync(outDir, { recursive: true });
+
+  /* 600x280 is not an arbitrary shape. Cover-cropping the 1890x1244 original to
+     it keeps the middle 14.6%-85.4% of the frame: above the run of dark mesh
+     that starts at about 87%, below most of the ceiling, and with the three
+     subjects (40-55%) well clear of both edges. A taller hero reaches the mesh
+     and ships a black band across the top of the email. */
+  const hero = emailImage('hero-bar.jpg', 600, 600 / 280);
+  const logo = emailImage('logo-white.png', 150);
+  const sent = [];
+
+  for (const f of emailFiles) {
+    const { meta, body } = parseEmail(path.join(emailDir, f));
+
+    /* Campaign artwork is declared by the campaign, not hardcoded here: every
+       entry in the meta block's `images` is framed and sized by the Image CDN
+       and handed to the template as {{imgNameUrl/Width/Height}}. One month's
+       flyers are not the builder's business, and a slug that is deleted takes
+       its art wiring with it. */
+    const art = {};
+    for (const [name, spec] of Object.entries(meta.images || {})) {
+      const im = emailImage(spec.file, spec.width, spec.ratio);
+      const key = 'img' + name[0].toUpperCase() + name.slice(1);
+      art[key + 'Url'] = im.url;
+      art[key + 'Width'] = im.w;
+      art[key + 'Height'] = im.h;
+    }
+
+    const vars = {
+      ...site,
+      memberships,
+      calendar,
+      menus,
+      visit,
+      heroUrl: hero.url,
+      heroHeight: hero.h,
+      logoUrl: logo.url,
+      logoHeight: logo.h,
+      mapLinkUrl: visit.mapLinkUrl,
+      calendarUrl: abs(calendar.viewAllUrl || 'calendar.html'),
+      kitchenIntro: menus.food.intro,
+      membershipName: memberships.plans.winter.name,
+      membershipTotal: memberships.plans.winter.total,
+      /* The membership button follows the data exactly as the plan card on the
+         site does: with no `subscribeUrl` in memberships.json there is no
+         checkout to send anyone to, so the button calls the front desk instead
+         of shipping an empty href. Paste the link in and it becomes "Get
+         membership" again, in the email and on the page together. */
+      membershipUrl: memberships.plans.winter.subscribeUrl || `tel:${site.phoneHref}`,
+      membershipCtaLabel: memberships.plans.winter.subscribeUrl
+        ? 'Get membership'
+        : `Call ${site.phone} to join`,
+      seasonLabel: memberships.season.label,
+      /* What the membership costs someone joining today is a pricing rule, not
+         a sentence: main switched `prorate` off to sell the season flat, and a
+         campaign still promising "you only pay for the days that are left"
+         would have been advertising a discount the checkout no longer gives.
+         So the claim follows the flag, and flipping it back rewrites the line. */
+      membershipPricingLine: memberships.pricing.prorate
+        ? 'One price for the whole season, and joining late costs less &mdash; the price is prorated to the days that are actually left, so there is no penalty for signing up mid-season.'
+        : 'One price for the whole season, however far into it you join, good right through the end of the season.',
+      creditsLead: memberships.credits.lead,
+      creditsEyebrow: memberships.credits.eyebrow,
+      creditsHeading: memberships.credits.heading,
+      /* Credits are sold through online ordering, so the button goes straight
+         there. `buyUrl` on credits in memberships.json overrides it if the
+         checkout ever moves; with neither, the button falls back to the page
+         that lists the deals rather than promising a checkout. */
+      creditsCtaUrl: memberships.credits.buyUrl || site.orderingUrl || abs('membership-bundles.html'),
+      creditsCtaLabel: (memberships.credits.buyUrl || site.orderingUrl) ? 'Buy credits' : 'See the deals',
+      emailEvents: renderEmailEvents(),
+      emailCredits: renderEmailCredits(),
+      emailHours: renderEmailHours(),
+      ...meta,
+      ...art,
+      content: '',
+    };
+    vars.content = expand(body, vars);
+    const html = expand(emailLayout, vars);
+
+    /* A relative href is fine on the site and dead in an inbox: there is no
+       origin to resolve it against, so the subscriber gets a broken link and we
+       find out from a reply. Absolute, mailto:, tel: and Mailchimp's own merge
+       tags are the only things allowed through. */
+    const bad = [...html.matchAll(/(?:href|src)="([^"]*)"/g)]
+      .map(m => m[1])
+      .filter(u => !/^(https?:\/\/|mailto:|tel:|\*\|)/.test(u));
+    if (bad.length) {
+      throw new Error(`${meta.slug}: ${bad.length} relative link(s) in an email — they resolve to nothing in a mail client:\n`
+        + [...new Set(bad)].map(u => '  ' + u).join('\n'));
+    }
+    /* Mailchimp rejects a campaign with no way out of the list, and it is the
+       law besides. Cheaper to catch here than in the send dialog. */
+    if (!html.includes('*|UNSUB|*')) {
+      throw new Error(`${meta.slug}: no *|UNSUB|* merge tag — Mailchimp will not send a campaign without an unsubscribe link`);
+    }
+
+    const outFile = path.join(outDir, meta.slug + '.html');
+    fs.writeFileSync(outFile, html);
+    sent.push({ file: 'emails/' + meta.slug + '.html', bytes: html.length, subject: meta.subject });
+  }
+
+  console.log(`built ${sent.length} email(s):`);
+  for (const s of sent) {
+    console.log('  ' + s.file.padEnd(38) + (s.bytes / 1024).toFixed(1) + ' KB');
+    console.log('  ' + ' '.repeat(38) + '"' + s.subject + '"');
+  }
+}
