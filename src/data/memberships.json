@@ -78,7 +78,7 @@
           ]
         }
       ],
-      "subscribeUrl": "https://eleveno.podplay.app/account/memberships/2027-winter-membership-one-time?",
+      "subscribeUrl": "https://eleveno.podplay.app/account/memberships/2027-eleveno-winter-membership",
       "_comment": "subscribeUrl: the PodPlay checkout for this plan. It drives the Get Membership button on the memberships page and the Sign Up button on the home page. Leave it empty and both fall back to the front desk."
     }
   },
@@ -149,7 +149,8 @@
     }
   ],
   "credits": {
-    "_comment": "Virtual Credit Deals. `price` is what you pay; `value` is the credit you get (both whole dollars), and the build works out the bonus, so a typo can't advertise a deal that isn't there. A 10-pack style deal uses `sessions` instead of `value` and the build shows the per-session price. `show: false` keeps a deal off the site. `cta`: \"buy\" links to online ordering, \"contact\" to email.",
+    "_comment": "Virtual Credit Deals. `price` is what you pay; `value` is the credit you get (both whole dollars), and the build works out the bonus, so a typo can't advertise a deal that isn't there. A 10-pack style deal uses `sessions` instead of `value` and the build shows the per-session price. `show: false` keeps a deal off the site. `cta`: \"buy\" links to `buyUrl`, the PodPlay wallet, \"contact\" to email.",
+    "buyUrl": "https://eleveno.podplay.app/account/wallet",
     "eyebrow": "PREPAY AND SAVE",
     "heading": "Virtual Credit Deals",
     "lead": "Load credits onto your account and they come off the price when you book.",

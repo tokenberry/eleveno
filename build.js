@@ -903,7 +903,7 @@ function renderCredits() {
     }
     const cta = x.cta === 'contact'
       ? `<a class="deal__cta" href="mailto:${site.email}?subject=Corporate%20credits">Contact us</a>`
-      : `<a class="deal__cta" href="${site.orderingUrl}">Buy now</a>`;
+      : `<a class="deal__cta" href="${memberships.credits.buyUrl}">Buy now</a>`;
     return `        <article class="deal">
           <p class="deal__tag">${tag}</p>
           <h3>${x.name}</h3>
